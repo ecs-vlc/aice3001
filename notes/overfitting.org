@@ -32,6 +32,13 @@
       high dimensional)
       * Try different machines to see what fits
       * Fine-tune the models (adjusting hyper-parameters)
+      * Choosing the best of many machines (or hyper-parameter settings)
+        by a noisy measurement of their performance over-estimates the
+        performance of the one we choose: the winner is likely to be one
+        whose measurement happened to be too high.  The overfitting game
+        (see the experiments) shows this: of $n$ values $Y_i = X_i + Z_i$
+        with noise $Z_i$, the largest $Y_i$ has on average a positive error
+        $Z_{i^*}$, and the more candidates we compare the larger it gets
       * Feature engineering very often helps
 	* Feature selection
 	* Projecting onto a few principal components (PCA)
