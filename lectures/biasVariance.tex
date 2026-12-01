@@ -1,5 +1,13 @@
 %% Standalone lecture -- build with:  pdflatex -shell-escape biasVariance
 \input{preamble}
+% Text that should appear in the animated slides but not in the printable
+% (flattened) PDF: near-white there, mapped back to the text colours by ppower4
+\definecolor{HandoutHidden}{rgb}{0.999,0.999,0.998}
+\pausecolors{HandoutHidden}{TextColor}{HighLight}
+% a \pause without the handout marker, for chunks hidden from the handout
+\makeatletter
+\newcommand{\pausenomark}{\begingroup\pause@nomarkerstrue\pause\endgroup}
+\makeatother
 
 \begin{document}
 
@@ -126,8 +134,9 @@
 
     (we can estimate this if we have some labelled examples
     $(\bm{x}_i,y_i)$ which we have not trained on)\pauseb
-  \item We want to minimise $L_G(\bm{\theta}_{\mathcal{D}})$ but in practice we areb
-    minimising $L_T(\mathcal{D})$\pause, \textit{what could possibly go wrong?}\pauseb
+  \item We want to minimise $L_G(\bm{\theta}_{\mathcal{D}})$ but in
+    practice we are minimising $L_T(\mathcal{D})$\pause, \textit{what
+      could possibly go wrong?}\pauseb
   \end{itemize}
 \end{PauseHighLight}
 
@@ -265,8 +274,9 @@
 \end{slide}
 
 %%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
-\renewcommand{\mypl}[1]{\pauselevel{=#1 :}\pause}
 \begin{slide}
+% here \mypl{n} means "from level n on" (local to this slide)
+\renewcommand{\mypl}[1]{\pauselevel{=#1}\pause}
 \section[-2]{Bias and Variance}
 
 \pb
@@ -450,14 +460,15 @@ Consider the expected generalisation for data sets of size $|\mathcal{D}|=m$
   \item Try the deliberately biased $\hat{\theta} = c\,\bar{x}$ with
     $0\leq c\leq1$
     \begin{align*}
-      \av{\bigl(\hat{\theta}-\theta\bigr)^2} =
+      \av{\bigl(\hat{\theta}-\theta\bigr)^2} =  \av{\bigl(c\,\bar{x}-\theta\bigr)^2}\pause = 
       \underbrace{(1-c)^2\,\theta^2}_{\text{bias}^2} +
-      \underbrace{c^2\,\frac{\sigma^2}{m}}_{\text{variance}}\pause
+      \underbrace{c^2\,\frac{\sigma^2}{m}}_{\text{variance}}\pauseb
     \end{align*}
-  \item At $c=1$ the derivative is $2\sigma^2/m>0$: shrinking a
-    little \emph{always} reduces the error\pause
-  \item The best $c$ depends on the unknown $\theta$, so in practice we
-    choose it by validation\pause
+  \item Minimising this gives $c^* =
+    \frac{\theta^2}{\theta^2+(\sigma^2/m)}\pause<1$\pauseb
+  \item We get improved generalisation using a biased
+    estimator\pause, although we don't know $\theta$, so in practice we
+    choose it by validation\pauseb
   \end{itemize}
 \end{PauseHighLight}
 
@@ -466,7 +477,7 @@ Consider the expected generalisation for data sets of size $|\mathcal{D}|=m$
 %%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{slide}
-\section[-1]{Ridge Regression}
+\section[-2]{Ridge Regression}
 
 \begin{PauseHighLight}
   \begin{itemize}
@@ -479,9 +490,28 @@ Consider the expected generalisation for data sets of size $|\mathcal{D}|=m$
       \mat{X}^\tr\bm{y}\pause
     \end{align*}
   \item $\eta = 0$ is least squares: unbiased, but how variable?\pause
-  \item Use the SVD $\mat{X} = \mat{U}\mat{S}\mat{V}^\tr$ and work in
+  \item Use the SVD:\, $\mat{X} = \mat{U}\mat{S}\mat{V}^\tr$ and work in
     the basis of the columns of $\mat{V}$, where everything
     separates\pause
+    \begin{align*}
+      \mat{X}^\tr\mat{X} &= \mat{V}\, \mat{S}^\tr\mat{S}\, \mat{V}^\tr\pauseb
+      &&
+      % level 6: w = V(...)U'y; level 7: V' appears in front and V goes.
+      % In highlight mode only "build" chunks obey level ranges; the V is
+      % HandoutHidden so the printable PDF shows only the final form.
+      \pauselevel{build =7, =7}\mat{V}^\tr\pausenomark
+      \pauselevel{build =6, =6}\hat{\bm{w}} = \pausenomark
+      \pauselevel{build =6 :6, =6}{\color{HandoutHidden}\mat{V}}\pausenomark
+      \pauselevel{build =6, =6}\,\bra{\mat{S}^\tr\mat{S} +
+         \eta\,\mat{I}}^{-1} \mat{S}\,\mat{U}^\tr\bm{y}\pause\\
+      \pauselevel{build =9, =9}\mat{U}^\tr \pause\pausenomark
+      \pauselevel{=8}\bm{y} &=\pauseb
+      \pauselevel{build =8 :8, =8}\mat{U}\pause\pausenomark
+      \pauselevel{=8}
+      \mat{S}\mat{V}^\tr\bm{w}^* +\pauseb
+      \pauselevel{build =9, =9}\mat{U}^\tr \pause\pausenomark
+      \pauselevel{=8}\bm{\epsilon}\pauseb
+    \end{align*}
   \end{itemize}
 \end{PauseHighLight}
 

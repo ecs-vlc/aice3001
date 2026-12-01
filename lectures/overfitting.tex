@@ -49,7 +49,7 @@
         the cost of getting poorer generalisation performance}\pause
     \end{quote}
   \item Three red cars\ldots\pause
-  \item If we used an infinitely flexible machine we can fit our
+  \item If we use an infinitely flexible machine we can fit our
     training data perfectly, but would have no generalisation
     ability\pause
   \end{itemize}
@@ -183,6 +183,7 @@
 \end{slide}
 
 
+
 %%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
 
 
@@ -210,25 +211,71 @@
 %%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{slide}
-\section{Preprocessing}
+\section[-1]{Machine Capacity}
 
 \begin{PauseHighLight}
   \begin{itemize}
-  \item Structure might often be obscure to the learning machine\pause
-  \item If we are trying to predict the spread of disease then a list
-    of place names might be a lot less useful than their
-    coordinates\pause
-  \item Imposing an ordering on an unordered set might \textbf{not} be useful
-    \begin{align*}
-      \left\{\strut \text{``blue''}:0,\;\text{``brown''}:1,\;
-      \text{``green''}:2,\;\text{``black''}:3 \right\}\pause
-    \end{align*}
-  \item Choosing an encoding that reflect meaningful structure is
-    essential to successful machine learning\pause
+  \item To get a handle on generalisation performance, researchers
+    often consider the \emph{machine capacity}\pause
+  \item This is a measure of how many different rules a machine can
+    learn\pause
+  \item Technically this is a subtle question, particularly for
+    machines with continuous parameters\pause
+  \item Methods such as \emph{Rademacher complexity} and
+    \emph{VC-dimension} have been developed to do this\pause
+  \item They tend to be applicable only for simple machines\pause
+  \item Often these provide rather generous bounds (over-estimating
+    the true capacity)\pause
   \end{itemize}
 \end{PauseHighLight}
 
 \end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{slide}
+\section[-1]{Statistical Learning Theory}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item From knowledge of the capacity one can find rigorous bounds on
+    the generalisation performance\pause
+  \item The idea is that training examples will eliminate machines
+    with poor performance, so with high probability the only machines
+    left have good performance\pause
+  \item This is a worst-case, but typically very weak bound\pause
+  \item The bounds are usually problem independent\pause{} (so
+    unsurprisingly weak)\pauseb
+  \item At least for deep networks, the underlying philosophy that all
+    machines with poor generalisation have been eliminated is
+    empirically found not to be true\pause
+  \end{itemize}
+\end{PauseHighLight}
+
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{slide}
+\section[-1]{Typical Generalisation Performance}
+
+\pb
+\begin{itemize}
+\item A more useful generalisation analysis would look at its typical
+  performance for a particular problem\pauseh
+\item The risks (expected losses) of the machines that still fit
+  all $m$ training examples shift down as $m$ grows\pauseh\pauselevel{=1 :2}
+  \begin{center}
+    \multipdf[width=0.75\linewidth]{beta_model}\pause
+  \end{center}
+\item The learning algorithm will find one of these solutions\pause
+\item Except for very simple models we can't compute this\pause
+\end{itemize}
+
+\end{slide}
+
+
+
 
 %%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
 \Outline % Hidden structure
@@ -255,30 +302,12 @@
 
 \end{slide}
 
-%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
 
-\begin{slide}
-\section{Measuring Generalisation Performance}
-
-\begin{PauseHighLight}
-  \begin{itemize}
-  \item Recall, we want to predict \emph{unseen} data\pause
-  \item \emph{You cannot use data that you have trained
-      on!}\pause---you will overfit\pauseb
-  \item Need to split your data up into training and validation
-    set\pause
-  \item Use the validation set to choose the hyper-parameters\pause
-  \item You need a separate testing set if you want to measure your
-    generalisation performance\pause
-  \end{itemize}
-\end{PauseHighLight}
-
-\end{slide}
 
 %%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{slide}
-\section[-2]{The Overfitting Game}
+\section[-2]{Choosing the Best Approximator}
 
 \pb\pause\pauselevel{=1}
 \begin{center}
@@ -292,23 +321,24 @@
 %%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{slide}
-  \section[-2]{Cross Validation}
-  
-\pb
-\begin{itemize}
-\item If you want to use more data for training then you can use cross
-  validation\pauseh
-\item $K$-fold cross validation splits the data into $K$ groups\pauseh
-\end{itemize}
-\begin{center}
-  \includegraphics[width=0.9\linewidth]{cross_validation0}\mypl{1 :3}
-  \multido{\ia=1+1,\ib=4+1}{23}{%
-    \llap{\includegraphics[width=0.9\linewidth]{cross_validation\ia}}\mypl{\ib}}
-  \llap{\includegraphics[width=0.9\linewidth]{cross_validation23}}
-\end{center}
-\begin{itemize}
-\item Leave-one-out cross-validation is extreme case\pause
-\end{itemize}
+\section{Preprocessing}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Structure might often be obscure to the learning machine\pause
+  \item If we are trying to predict the spread of disease then a list
+    of place names might be a lot less useful than their
+    coordinates\pause
+  \item Imposing an ordering on an unordered set might \textbf{not} be useful
+    \begin{align*}
+      \left\{\strut \text{``blue''}:0,\;\text{``brown''}:1,\;
+      \text{``green''}:2,\;\text{``black''}:3 \right\}\pause
+    \end{align*}
+  \item Choosing an encoding that reflects meaningful structure is
+    essential to successful machine learning\pause
+  \end{itemize}
+\end{PauseHighLight}
+
 \end{slide}
 
 
@@ -359,12 +389,12 @@ Can't spot low dimensional data by looking at numbers\pause
 
 \begin{PauseHighLight}
   \begin{itemize}
-  \item Measuring a feature in millimeters or kilometers is going
+  \item Measuring a feature in millimetres or kilometres is going
     to make a lot of difference to the size of that feature\pause
   \item Many learning algorithms are sensitive to the size of a
     feature (larger features are more important)\pause
   \item If we don't know how important different features are then it
-    makes sense to normalise our features\pause, E.g.
+    makes sense to normalise our features\pause{}, e.g.
     \begin{align*}
       x^\alpha_i &\leftarrow \frac{x^\alpha_i-\hat{\mu}_i}{\hat{\sigma}_i},
       &
@@ -460,24 +490,22 @@ Can't spot low dimensional data by looking at numbers\pause
 \begin{slide}
 \section[-2]{Early Stopping Is Implicit Ridge}
 
-\begin{PauseHighLight}
-  \begin{itemize}\squeeze
-  \item Some machines regularise without an explicit penalty\pause
-  \item Gradient descent on $\frac12\|\mat{X}\bm{w}-\bm{y}\|^2$ from
-    $\bm{w}=\bm{0}$ with learning rate $r$: in the SVD basis, after $t$
-    steps component $k$ is
-    \begin{align*}
-      \Bigl(1 - (1 - r\,s_k^2)^t\Bigr) \times \text{(least squares
-      component)}\pause
-    \end{align*}
-  \item Ridge regression multiplies the same component by
-    $s_k^2/(s_k^2+\eta)$\pause
-  \item Both keep the directions with large $s_k$ and suppress those with
-    small $s_k$, where the variance lives\pause
-  \item So stopping early acts like ridge with $\eta\approx1/(r\,t)$:
-    training time is a regulariser\pause
-  \end{itemize}
-\end{PauseHighLight}
+\pb
+\begin{itemize}
+\item Some machines regularise without an explicit penalty\pauseh
+\item Gradient descent on $\frac12\|\mat{X}\bm{w}-\bm{y}\|^2$ from
+  $\bm{w}=\bm{0}$ with learning rate $r$: in the SVD basis, after $t$
+  steps component $k$ is
+  \begin{align*}
+    \Bigl(1 - (1 - r\,s_k^2)^t\Bigr) \times \text{(least squares
+    component)}\pauseh
+  \end{align*}
+\begin{center}
+\multipdf[width=\linewidth]{early_stopping}\pause 
+\end{center}
+\item In linear regression, small $s_k$ leads to high variance\pauseb
+\end{itemize}
+
 
 \end{slide}
 
