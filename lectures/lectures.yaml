@@ -109,6 +109,12 @@ timetable:
   # e.g.
   #   - {start: 2027-03-22, end: 2027-04-16, name: "Easter"}
 
+  # Sessions that take a lecture slot but are not lectures (no link).  Each
+  # takes the next lecture slot after the named lecture; later lectures move
+  # along.
+  insert:
+    - {after: symmetry, label: "Revision lecture"}
+
   # Individual days lost (e.g. bank holidays); the slot is marked, not moved.
   bank_holidays: []
   # bank_holidays:

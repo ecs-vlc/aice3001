@@ -105,10 +105,16 @@ def load_problems(cfg_all):
 # --------------------------------------------------------------------------
 
 def build_schedule(weeks, slots, lectures, bank_holidays, startweek=1,
-                   problems=None):
-    """Fill each slot. Only `lecture` slots consume from the lecture list."""
+                   problems=None, inserts=None):
+    """Fill each slot. Only `lecture` slots consume from the lecture list.
+
+    `inserts` maps a lecture id to labels (e.g. "Revision") that take the
+    lecture slots straight after that lecture, unlinked; the lectures that
+    follow move along.
+    """
     queue = deque(lectures)
     problem_queue = deque(problems or [])
+    pending = deque()                     # inserted labels waiting for a slot
     rows = []
 
     for week in weeks:
@@ -129,8 +135,12 @@ def build_schedule(weeks, slots, lectures, bank_holidays, startweek=1,
             elif date in bank_holidays:
                 cells.append({"kind": "bank", "text": "Bank Holiday"})
             elif kind == "lecture":
-                if queue:
-                    cells.append({"kind": "lecture", "lecture": queue.popleft()})
+                if pending:
+                    cells.append({"kind": "fixed", "text": pending.popleft()})
+                elif queue:
+                    lec = queue.popleft()
+                    cells.append({"kind": "lecture", "lecture": lec})
+                    pending.extend((inserts or {}).get(lec.id, []))
                 else:
                     cells.append({"kind": "empty", "text": ""})
             elif kind == "lab":
@@ -150,7 +160,7 @@ def build_schedule(weeks, slots, lectures, bank_holidays, startweek=1,
                               "text": slot.get("label", kind.capitalize())})
         rows.append({"week": week, "cells": cells})
 
-    return rows, list(queue), list(problem_queue)
+    return rows, list(queue) + list(pending), list(problem_queue)
 
 
 def write_tutorial_dates(cfg_all, rows):
@@ -307,8 +317,14 @@ def main():
 
     problems = load_problems(cfg_all)
     weeks = build_weeks(cfg["term_start"], cfg["teaching_weeks"], breaks)
+    inserts = {}
+    for ins in cfg.get("insert") or []:
+        if ins["after"] not in {l.id for l in lectures}:
+            print(f"WARNING: insert after unknown lecture {ins['after']}")
+        inserts.setdefault(ins["after"], []).append(ins["label"])
     rows, unplaced, unplaced_problems = build_schedule(
-        weeks, slots, lectures, bank, cfg.get("startweek", 1), problems)
+        weeks, slots, lectures, bank, cfg.get("startweek", 1), problems,
+        inserts)
 
     if args.text:
         print(render_text(cfg, slots, rows))
@@ -333,7 +349,7 @@ def main():
     print(f"{n_placed} lectures placed in {n_lecture_slots} lecture slots")
     if unplaced:
         print(f"WARNING: {len(unplaced)} lectures did not fit: "
-              + ", ".join(l.id for l in unplaced))
+              + ", ".join(getattr(l, "id", l) for l in unplaced))
     elif n_lecture_slots > n_placed:
         print(f"note: {n_lecture_slots - n_placed} lecture slots left empty")
     if problems:
