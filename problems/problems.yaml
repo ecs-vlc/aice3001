@@ -64,6 +64,4 @@ sheets:
   - week: 11
     name: theory
     keywords: bias-variance, over-fitting, symmetry
-  - week: 12
-    name: revision
-    keywords: general
+
