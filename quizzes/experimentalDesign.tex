@@ -1,0 +1,203 @@
+%% Self-test quiz for lectures/experimentalDesign.tex -- build with ./build experimentalDesign
+\input{preamble}
+
+\begin{document}
+
+\quiz{On Becoming a Scientist}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item From $n=100$ runs the estimated standard deviation is $\hat{\sigma}_n=2$.  What is the standard error of the mean?
+    \begin{enumerate}
+    \item $2$
+    \item $0.02$
+    \item $0.2$
+    \item $20$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $0.2$\\
+    $\Delta=\hat{\sigma}_n/\sqrt{n}=2/10$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item How many times more runs do you need to halve the standard error?
+    \begin{enumerate}
+    \item $2$
+    \item $4$
+    \item $8$
+    \item $\sqrt{2}$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $4$\\
+    $\Delta\propto1/\sqrt{n}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A classifier gets 90\% right on 900 independent test examples.  About what is the standard error of its accuracy?
+    \begin{enumerate}
+    \item $0.01$
+    \item $0.1$
+    \item $0.003$
+    \item $0.0001$\pause
+    \end{enumerate}
+  \item Answer: 1.\ $0.01$\\
+    $\sqrt{\hat{p}\,(1-\hat{p})/n}=\sqrt{0.09/900}=0.3/30$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item How should you report $1.6582356\pm0.122543$?
+    \begin{enumerate}
+    \item $1.6582356\pm0.122543$
+    \item $1.66\pm0.12254$
+    \item $2\pm0$
+    \item $1.7\pm0.1$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $1.7\pm0.1$\\
+    Quote only the figures that the error justifies\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Why does $\hat{\sigma}^2_n$ divide by $n-1$ rather than $n$?
+    \begin{enumerate}
+    \item It is a convention with no effect
+    \item So that $\av{\hat{\sigma}_n^2}=\sigma^2$ (it is unbiased)
+    \item To make the estimate smaller
+    \item Because one data point is always an outlier\pause
+    \end{enumerate}
+  \item Answer: 2.\ So that $\av{\hat{\sigma}_n^2}=\sigma^2$ (it is unbiased)\\
+    Using the estimated mean $\hat{\mu}_n$ instead of $\mu$ makes the
+    squared deviations slightly too small on average\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A t-test gives $p=0.03$.  What does that mean?
+    \begin{enumerate}
+    \item The null hypothesis has probability 0.03
+    \item Model A is better with probability 0.97
+    \item If the null hypothesis were true, a gap this large would occur 3\% of the time
+    \item The difference matters in practice\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    $p$ is not the probability that the null hypothesis is true.  And
+    significant does not mean important\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Two means have equal one-standard-error errorbars that just touch.  Roughly what is the $p$-value for their difference?
+    \begin{enumerate}
+    \item $0.05$
+    \item $0.32$
+    \item $0.01$
+    \item $0.16$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $0.16$\\
+    The gap is 2 standard errors, but the standard error of the
+    difference is $\sqrt{2}$ times larger.  For $p<0.05$ the gap must be
+    about 2.8 standard errors\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Two models are equally good, and you run 20 independent t-tests.  How many would you expect to give $p<0.05$?
+    \begin{enumerate}
+    \item None
+    \item About one
+    \item About five
+    \item About ten\pause
+    \end{enumerate}
+  \item Answer: 2.\ About one\\
+    That is why running tests until one is ``significant'' is cheating\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item When should you use a paired t-test?
+    \begin{enumerate}
+    \item When the two models have different test sets
+    \item When both models are scored on the same examples, whose difficulty varies a lot
+    \item When the data are not normal
+    \item When you have only one model\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    Using the per-example differences removes the variation that both
+    models share\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Errorbars show the standard deviation of the data.  What do they tell you about the mean?
+    \begin{enumerate}
+    \item Nothing directly: they show the spread, not the uncertainty in the mean
+    \item Its 95\% confidence interval
+    \item Its standard error
+    \item Its bias\pause
+    \end{enumerate}
+  \item Answer: 1.\\
+    The uncertainty in the mean is smaller by a factor $\sqrt{n}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

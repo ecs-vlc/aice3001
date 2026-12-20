@@ -1,0 +1,227 @@
+%% Self-test quiz for lectures/taylorExpansion.tex -- build with ./build taylorExpansion
+\input{preamble}
+
+\begin{document}
+
+\quiz{Taylor's Expansion}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In the Taylor expansion of $f(x)$ about $x^*$, what is the coefficient of $(x-x^*)^2$?
+    \begin{enumerate}
+    \item $f''(x^*)$
+    \item $\tfrac{1}{2}f''(x^*)$
+    \item $\tfrac{1}{6}f''(x^*)$
+    \item $2\,f''(x^*)$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $\tfrac{1}{2}f''(x^*)$\\
+    The coefficient of $(x-x^*)^i$ is $f^{(i)}(x^*)/i!$, and $2!=2$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is the Taylor expansion of $\e{x}$ about $0$, to third order?
+    \begin{enumerate}
+    \item $1+x+x^2+x^3$
+    \item $x+x^2/2+x^3/3$
+    \item $1+x+x^2/2+x^3/3$
+    \item $1+x+x^2/2+x^3/6$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $1+x+x^2/2+x^3/6$\\
+    Every derivative of $\e{x}$ is $\e{x}$, which is 1 at $x=0$, so the
+    coefficients are $1/i!$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $f(x)=1/(1+x^2)$ is smooth for every real $x$.  For which real $x$ does its Taylor series about $0$ converge?
+    \begin{enumerate}
+    \item All $x$
+    \item $|x|<1$
+    \item $|x|<\pi/2$
+    \item $|x|<2$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $|x|<1$\\
+    In the complex plane $f$ has singularities at $z=\pm\ii$, a distance
+    1 from the origin.  They limit convergence on the real line too\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is the radius of convergence of the Taylor series of $\tanh(x)$ about $0$?
+    \begin{enumerate}
+    \item Infinite
+    \item $1$
+    \item $\pi/2$
+    \item $\pi$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $\pi/2$\\
+    $\tanh(x)=-\ii\tan(\ii\,x)$ has singularities at
+    $\pm\ii\,\pi/2,\pm\ii\,3\pi/2,\ldots$; the nearest is $\pi/2$ away\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Using $\e{x}=1+x+\tfrac{1}{2}x^2\e{\theta_x}$, which bound holds for all real $x$?
+    \begin{enumerate}
+    \item $\e{x}\ge1+x$
+    \item $\e{x}\le1+x$
+    \item $\e{x}\ge1+x+x^2/2$
+    \item $\log(1+x)\ge x$\pause
+    \end{enumerate}
+  \item Answer: 1.\ $\e{x}\ge1+x$\\
+    The remainder $\tfrac{1}{2}x^2\e{\theta_x}$ is never negative.  The
+    third fails for negative $x$; the last is the wrong way round\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is the Hessian of $f(\bm{x})=x_1^2+3\,x_1x_2+2\,x_2^2$?
+    \begin{enumerate}
+    \item $\bigl(\begin{smallmatrix}1&3\\3&2\end{smallmatrix}\bigr)$
+    \item $\bigl(\begin{smallmatrix}2&3/2\\3/2&4\end{smallmatrix}\bigr)$
+    \item $\bigl(\begin{smallmatrix}2&3\\3&4\end{smallmatrix}\bigr)$
+    \item $\bigl(\begin{smallmatrix}2&6\\0&4\end{smallmatrix}\bigr)$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $\bigl(\begin{smallmatrix}2&3\\3&4\end{smallmatrix}\bigr)$\\
+    $H_{11}=2$, $H_{22}=4$ and $H_{12}=H_{21}=\partial^2f/\partial
+    x_1\partial x_2=3$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Why is the Hessian symmetric (for a smooth function)?
+    \begin{enumerate}
+    \item Because the gradient is zero at a minimum
+    \item Because its eigenvalues are real
+    \item Every matrix of derivatives is symmetric
+    \item The order of partial differentiation does not matter\pause
+    \end{enumerate}
+  \item Answer: 4.\\
+    $\partial^2 f/\partial x_i\partial x_j=\partial^2 f/\partial
+    x_j\partial x_i$.  (A Jacobian, by contrast, need not even be square)\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item At a stationary point the Hessian has eigenvalues $3$ and $-1$.  What is the point?
+    \begin{enumerate}
+    \item A local minimum
+    \item A local maximum
+    \item A saddle point
+    \item We need higher-order terms to tell\pause
+    \end{enumerate}
+  \item Answer: 3.\ A saddle point\\
+    $f$ rises along the eigenvector with $\lambda=3$ and falls along the
+    one with $\lambda=-1$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item At a stationary point the Hessian has eigenvalues $2$ and $0$.  What is the point?
+    \begin{enumerate}
+    \item The Hessian alone cannot tell
+    \item A local minimum
+    \item A saddle point
+    \item A local maximum\pause
+    \end{enumerate}
+  \item Answer: 1.\ The Hessian alone cannot tell\\
+    Along the zero-eigenvalue direction the higher-order terms decide:
+    $x^2+y^4$ has a minimum at $\bm{0}$, $x^2+y^3$ does not\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item The tangent plane to the contour $f(\bm{x})=c$ at $\bm{x}^*$ is the set of $\bm{x}$ with
+    \begin{enumerate}
+    \item $\grad f(\bm{x})=\bm{0}$
+    \item $\bm{x}$ parallel to $\grad f(\bm{x}^*)$
+    \item $(\bm{x}-\bm{x}^*)^\tr\grad f(\bm{x}^*)=0$
+    \item $\mat{H}\,(\bm{x}-\bm{x}^*)=\bm{0}$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $(\bm{x}-\bm{x}^*)^\tr\grad f(\bm{x}^*)=0$\\
+    Moving within it changes $f$ only at second order, so the gradient
+    is perpendicular to the tangent plane\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 11}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Gradient descent takes $\bm{w}^{(t+1)}=\bm{w}^{(t)}-r\,\grad L(\bm{w}^{(t)})$.  Which is true?
+    \begin{enumerate}
+    \item It jumps straight to the minimum
+    \item Locally, it steps in the direction in which $L$ decreases fastest
+    \item The steps stay the same size as it converges
+    \item It always finds the global minimum\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    The steepest-descent direction is only local.  Steps usually shrink
+    as $\grad L$ gets smaller near a minimum\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

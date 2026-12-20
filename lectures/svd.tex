@@ -62,7 +62,7 @@
     orthogonal matrix\pause{} i.e. $\mat{U}\mat{U}^\tr =
     \mat{U}^\tr\mat{U} = \mat{I}, \; \mat{V}\,\mat{V}^\tr =
     \mat{V}^\tr\mat{V} = \mat{I}$\pauseb
-  \item And $\mat{S}$ is an $m\times p$ matrix with non-zero diagonal
+  \item And $\mat{S}$ is an $m\times p$ matrix, zero off the diagonal, with diagonal
     elements $S_{ii} = s_i$ known as the \emph{singular values}\pause
   \item Where did that come from?\pauseb
   \end{itemize}
@@ -751,7 +751,7 @@ S @ S.T                         # the same values: s squared
 
 \begin{PauseHighLight}
   \begin{itemize}
-  \item Without regularisation if $s_i=0$ the problem would be ill-posed (even $\mat{S}^+$
+  \item Without regularisation if $s_i=0$ the problem would be ill-posed (even $(\mat{S}^\tr\mat{S})^{-1}\mat{S}^\tr$
     does not exist since $s_i^{-1}$ would be ill defined) and if $s_i$
     is small then $\mat{S}^+$ is ill-conditioned\pause
   \item Using $\hat{\mat{S}}^+

@@ -66,7 +66,7 @@
   \item The problems that we care about come from a highly structured
     world  where the solutions inherit some of the properties of that
     world\pause
-  \item Usually similar input have similar outputs (we don't expect to
+  \item Usually similar inputs have similar outputs (we don't expect to
     change one pixel in an image and that it should be classified
     differently)\pause
   \item The classes are often quite well separated\pause
@@ -209,12 +209,12 @@
   \item Currently we are  not smart enough to come up with networks
     that are scale invariant or rotational invariant\pause{} or
     invariant to small distortions\pauseb
-  \item We therefore hope that our networks learns this by training on
+  \item We therefore hope that our networks learn this by training on
     objects of different sizes, orientations, lighting conditions,
     etc.\pause
   \item Knowing this is an invariance we want, it is now common
     practice to do data augmentation where we perform transformations
-    that replicate physical plausible changes in the data\pause
+    that replicate physically plausible changes in the data\pause
   \item We are removing spurious rules by (artificially) increasing
     our dataset size\pause
   \end{itemize}
@@ -248,8 +248,8 @@
   \begin{itemize}
   \item Sometimes clever normalisation can make a lot of difference to
     the performance of an algorithm\pause
-  \item We might do this by feature engineering\pause{} (divide the length on
-    the nose by the width between the persons eyes)\pauseb
+  \item We might do this by feature engineering\pause{} (divide the length of
+    the nose by the width between the person's eyes)\pauseb
   \item We might do this by normalising the output\pause---use cosine
     similarity rather than distance
     \begin{align*}
@@ -272,7 +272,7 @@
 \begin{PauseHighLight}
   \begin{itemize}
   \item Symmetries are very well studied in mathematics\pause
-  \item The language of symmetries are \emph{groups}\pause
+  \item The language of symmetries is \emph{groups}\pause
   \item These capture the structure of transformations that represent
     some symmetry\pause
   \item Group theory is highly abstract and it is easy to lose sight
@@ -391,7 +391,7 @@
   \item There is an identity (do nothing)\pause
   \item For every permutation there is an inverse permutation\pause
   \item Obviously $S_n$ has $n!$ elements\pause{} (you can reorder elements in
-    n! ways)\pauseb
+    $n!$ ways)\pauseb
   \item Permutations have a lot of structure (in terms of elements
     cycling, subgroups, etc.)\pause
   \end{itemize}
@@ -435,7 +435,7 @@
   \item These correspond to rotations and reflections\pause
   \item The group of orthogonal matrices that don't correspond to reflections
     (where $\det(\mat{M})=1$) form a subgroup $SO(n)$\pause
-  \item $SO(2)$ consist of the 2-d rotation matrices
+  \item $SO(2)$ consists of the 2-d rotation matrices
     \begin{align*}
       \begin{pmatrix}
         \cos(\theta) & \sin(\theta) \\
@@ -574,7 +574,7 @@
     true invariance it can massively limit the space of functions
     being approximated\pause---reducing the chances of finding
     spurious rules\pauseb
-  \item Often it is hard to build-in invariances into the machine
+  \item Often it is hard to build invariances into the machine
     learning model and practitioners will often resort to data
     augmentation in the hope that these invariances can be
     learned\pause

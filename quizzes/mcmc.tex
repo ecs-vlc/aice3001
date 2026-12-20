@@ -1,0 +1,224 @@
+%% Self-test quiz for lectures/mcmc.tex -- build with ./build mcmc
+\input{preamble}
+
+\begin{document}
+
+\quiz{MCMC}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A Monte Carlo estimate uses 100 independent samples.  How much smaller is the error with 10\,000?
+    \begin{enumerate}
+    \item 100 times
+    \item 10 times
+    \item 2 times
+    \item It is the same\pause
+    \end{enumerate}
+  \item Answer: 2.\ 10 times\\
+    The error falls as $1/\sqrt{n}$ (when the variance of $g$ is finite)\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item The rejection method uses an envelope with $c=4$.  On average, how many proposals does each accepted deviate take?
+    \begin{enumerate}
+    \item $1$
+    \item $2$
+    \item $1/4$
+    \item $4$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $4$\\
+    Each proposal is accepted with probability $1/c$.  In high dimensions
+    $c$ can be enormous\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item The transition matrix satisfies detailed balance, $M_{ij}\pi_j=M_{ji}\pi_i$.  What follows?
+    \begin{enumerate}
+    \item $\mat{M}\,\bm{\pi}=\bm{\pi}$: $\bm{\pi}$ is a stationary distribution
+    \item $\mat{M}$ is symmetric
+    \item Every state is equally likely
+    \item The chain never moves\pause
+    \end{enumerate}
+  \item Answer: 1.\ $\mat{M}\,\bm{\pi}=\bm{\pi}$: $\bm{\pi}$ is a stationary distribution\\
+    Sum over $j$ and use $\sum_jM_{ji}=1$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In the Metropolis algorithm the proposed state has $\pi_i/\pi_j=0.25$.  With what probability is the move accepted?
+    \begin{enumerate}
+    \item $1$
+    \item $0$
+    \item $0.25$
+    \item $0.75$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $0.25$\\
+    Uphill moves are always accepted; downhill ones with probability
+    $\pi_i/\pi_j$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Why can MCMC sample a posterior without knowing the evidence $f(\data)$?
+    \begin{enumerate}
+    \item The evidence is always 1
+    \item It only uses ratios $\pi(\bm{\theta}')/\pi(\bm{\theta})$, in which $f(\data)$ cancels
+    \item It estimates $f(\data)$ first
+    \item It uses a conjugate prior\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    We need only likelihood $\times$ prior, up to a constant\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item When must Metropolis--Hastings include the proposal ratio $p(\bm{\theta}\mid\bm{\theta}')/p(\bm{\theta}'\mid\bm{\theta})$?
+    \begin{enumerate}
+    \item Always, even for symmetric proposals
+    \item Never
+    \item Only in one dimension
+    \item When the proposal is not symmetric\pause
+    \end{enumerate}
+  \item Answer: 4.\ When the proposal is not symmetric\\
+    For example, proposals that keep $\theta\ge0$.  For a symmetric
+    proposal the ratio is 1\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In Gibbs sampling, with what probability is each proposed update accepted?
+    \begin{enumerate}
+    \item $1$
+    \item $1/2$
+    \item $\pi(\theta_k')/\pi(\theta_k)$
+    \item It depends on the step size\pause
+    \end{enumerate}
+  \item Answer: 1.\ $1$\\
+    Drawing from the conditional distribution is a Metropolis--Hastings
+    proposal whose acceptance probability is exactly 1\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item After burn-in, successive MCMC samples are correlated.  What follows?
+    \begin{enumerate}
+    \item They must be thrown away
+    \item They can all be used for averages, but are worth fewer independent samples
+    \item The chain has not converged
+    \item The averages are biased\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    The effective sample size counts how many independent samples they
+    are worth\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Several chains give $\hat{R}\approx1.00$.  What does that suggest?
+    \begin{enumerate}
+    \item The chains are stuck
+    \item The step size is too large
+    \item The chains agree: the variance between them matches the variance within them
+    \item Every proposal was accepted\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    It is a check, not a proof: all chains could miss a distant mode\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In HMC the energy $H$ rises by $0.1$ along a simulated trajectory.  With what probability is the end point accepted?
+    \begin{enumerate}
+    \item $0.1$
+    \item About $0.9$
+    \item $1$
+    \item $0$\pause
+    \end{enumerate}
+  \item Answer: 2.\ About $0.9$\\
+    $\min(1,\e{H_{\text{start}}-H_{\text{end}}})=\e{-0.1}\approx0.905$.
+    Exact dynamics conserve $H$; the error comes from the finite steps\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 11}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What does HMC need that random-walk Metropolis does not?
+    \begin{enumerate}
+    \item The evidence $f(\data)$
+    \item A conjugate prior
+    \item The gradient $\grad\log\pi(\bm{\theta})$
+    \item Independent samples\pause
+    \end{enumerate}
+  \item Answer: 3.\ The gradient $\grad\log\pi(\bm{\theta})$\\
+    Automatic differentiation provides it, so HMC (NUTS) is the default
+    in Stan and PyMC\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

@@ -40,13 +40,13 @@
 
 \begin{PauseHighLight}
   \begin{itemize}
-  \item This courses addresses three cohorts of students:
+  \item This course addresses three cohorts of students:
     \begin{itemize}
     \item Third year Artificial Intelligence Students
     \item MSc in Machine Learning Students
     \item Volunteers\pause
     \end{itemize}
-  \item It is dual coded (AICE3001/AICE6002), with subtle difference
+  \item It is dual coded (AICE3001/AICE6002), with subtle differences
     in expectations reflected in slightly different evaluation\pause
   \item Notes are on Moodle and
     \begin{quote}
@@ -86,10 +86,10 @@
   \item Learning machines are notoriously difficult to
     understand\pause
   \item Mathematics allows us to reason rigorously\pause
-  \item Posing question mathematically and seeking mathematical
-    solutions provide allow us to build a strong intuition\pause---we
+  \item Posing questions mathematically and seeking mathematical
+    solutions allows us to build a strong intuition\pause---we
     can't cheat\pauseb{} that much\pauseb
-  \item Mathematics also allow us to describe the world
+  \item Mathematics also allows us to describe the world
     precisely\pause
   \item It also provides an arsenal of tools that turn out to be hugely
     useful\pause
@@ -127,7 +127,7 @@
   \begin{itemize}
   \item You all start from different places\pause
   \item Some of you may have a degree in mathematics\pause
-  \item For others it may have been you least favourite subject\pause
+  \item For others it may have been your least favourite subject\pause
   \item I invite strong mathematicians to become even
     stronger\pause---the best way to learn is through teaching
     others\pauseb
@@ -170,12 +170,12 @@
   \item We are going to visit lots of aspects of mathematics that have
     proved fruitful in machine learning\pause
   \item Some of this will be very concrete, while in other cases by
-    look at a higher level of abstraction we can generalise methods
+    looking at a higher level of abstraction we can generalise methods
     across different application areas\pause
   \item We will cover, calculus, vector spaces, convexity,
     optimisation, entropy, probability, statistics and much else
     besides\pause
-  \item The journey will pay you off\pause, these are the foundations
+  \item The journey will pay off\pause: these are the foundations
     of most of machine learning and will give you super-powers that
     are hard to acquire without mathematics\pause
   \end{itemize}
@@ -224,8 +224,8 @@
     \end{align*}
   \item We denote \emph{row vectors} as the \emph{transpose} of column
     vectors $\bm{x}^\tr = (1.2, 2.3, 4.7)$\pause
-  \item We care whether vectors are row of column vectors as it allows
-    us to write equation involving vectors succinctly and unambiguously\pause
+  \item We care whether vectors are row or column vectors as it allows
+    us to write equations involving vectors succinctly and unambiguously\pause
   \end{itemize}
 \end{PauseHighLight}
 
@@ -238,7 +238,7 @@
 
 \begin{PauseHighLight}
   \begin{itemize}
-  \item Matrices are blocks of number that define linear mappings
+  \item Matrices are blocks of numbers that define linear mappings
     between vectors, e.g. $\mat{M} \in \mathbb{R}^{2\times3}$ 
     \begin{align*}
       \mat{M} =
@@ -302,9 +302,9 @@
 
 \pb
 \begin{itemize}
-\item The combined mapping $\mat{A}\,\mat{B}$ can be represprested
+\item The combined mapping $\mat{A}\,\mat{B}$ can be represented
   by an $\ell \times n$ matrix $\mat{C}$ which we can compute using
-  matrix multiplcation (rows times columns)\pause
+  matrix multiplication (rows times columns)\pause
   \begin{center}
     \multipdf[width=0.9\textwidth]{matrix_multiplication}\pause
   \end{center}
@@ -324,8 +324,8 @@
   \item We often encounter transposes of a matrix $\mat{M}^\tr$ where
     we have exchanged the rows and columns: $[\mat{M}^\tr]_{ij} =
     [\mat{M}]_{ji}$\pause
-  \item Clear $(\mat{M}^\tr)^\tr = \mat{M}$\pause
-  \item It is simple question of book keeping to show that
+  \item Clearly $(\mat{M}^\tr)^\tr = \mat{M}$\pause
+  \item It is a simple question of book-keeping to show that
     \begin{align*}
       (\mat{A}\,\mat{B})^\tr &= \mat{B}^\tr \mat{A}^\tr\pause
     \end{align*}
@@ -387,7 +387,7 @@
 
 \pb
 \begin{itemize}
-\item We can also define the outer-produce between any size vectors, $\bm{a}\,\bm{b}^\tr$\pause
+\item We can also define the outer-product between any size vectors, $\bm{a}\,\bm{b}^\tr$\pause
   \begin{center}
     \multipdf[width=0.8\textwidth]{vector_outer_product}\pause
   \end{center}
@@ -456,7 +456,7 @@
   \begin{itemize}
   \item For a closed set of points corresponding to a
     volume, $V$ in $\mathbb{R}^n$, treating each point as a
-    vector, we can as what happens to the volume after mapping the
+    vector, we can ask what happens to the volume after mapping the
     vector by a matrix
     \begin{center}
       \includegraphics[width=0.8\linewidth]{volume_mapping}\pause
@@ -484,7 +484,7 @@
   \item Determinants are only defined for square matrices, as
     non-square matrices project into different size spaces, where the
     volumes cannot be compared\pause
-  \item \emph{Singular matrices} projects all points onto a lower
+  \item \emph{Singular matrices} project all points onto a lower
     dimensional space, so have determinant 0\pause
   \end{itemize}
 \end{PauseHighLight}
@@ -502,7 +502,7 @@
   \begin{itemize}
   \item In machine learning we heavily use multivariate functions
     $f:\mathbb{R}^n \rightarrow \mathbb{R}^m$\pause
-  \item Often our functions will be scalared value $f:\mathbb{R}^n
+  \item Often our functions will be scalar valued $f:\mathbb{R}^n
     \rightarrow \mathbb{R}$\pause
   \item E.g. a learning machine for regression might be
     $\hat{f}(\bm{x}, \bm{w})$\pause{} or we might have a loss function $L(\bm{w})$\pauseb
@@ -553,7 +553,7 @@
   \item We will have a lot to say about probability later in this course\pause
   \item To reason about events with uncertain outcomes we introduce
     \emph{random variables}\pause
-  \item Random variables corresponds to objects that we assign numbers
+  \item Random variables correspond to objects that we assign numbers
     to depending on the outcome of a random event\pause
   \item E.g. we might assign 0 to the outcome of tossing a tail and 1
     for a head\pause{}---this is an example of a discrete random variable\pauseb
@@ -598,8 +598,8 @@
 \begin{PauseHighLight}
   \begin{itemize}
   \item One of the most useful quantities in dealing with random
-    numbers is to look at the average value, aka as the
-    \emph{expectation}, for some function $g(X)$ of the random variable
+    numbers is to look at the average value, aka the
+    \emph{expectation}, of some function $g(X)$ of the random variable
     \begin{align*}
       \av{g(X)} =
       \begin{cases}
@@ -609,9 +609,9 @@
     \end{align*}
   \item Expectations are linear operators
     \begin{align*}
-      \av{c\, g(X)} &= c\, \av{g(x)} \\ \av{g(X) + h(X)} &= \av{g(X)} + \av{h(X)}\pause
+      \av{c\, g(X)} &= c\, \av{g(X)} \\ \av{g(X) + h(X)} &= \av{g(X)} + \av{h(X)}\pause
     \end{align*}
-  \item The expectation of a constant is itself $\av{c} = c$ \pause
+  \item The expectation of a constant is the constant itself $\av{c} = c$ \pause
   \end{itemize}
 \end{PauseHighLight}
 

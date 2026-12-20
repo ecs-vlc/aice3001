@@ -1,0 +1,311 @@
+%% Self-test quiz for lectures/calculus.tex -- build with ./build calculus
+\input{preamble}
+
+\begin{document}
+
+\quiz{Differential Calculus}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Expanding $(x+\epsilon)^3 = x^3 + c\,\epsilon + O(\epsilon^2)$,
+    what is $c$?
+    \begin{enumerate}
+    \item $3\,x$
+    \item $3\,x^2$
+    \item $x^2$
+    \item $3$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $3\,x^2$\\
+    Multiplying out $(x+\epsilon)(x+\epsilon)(x+\epsilon)$, the terms
+    with one $\epsilon$ pick it from one of the three brackets and $x$
+    from the other two.  The coefficient of $\epsilon$ is the
+    derivative of $x^3$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is $\dfrac{\dd}{\dd x}\, x^2\,\e{x}$?
+    \begin{enumerate}
+    \item $2\,x\,\e{x}$
+    \item $x^2\,\e{x}$
+    \item $2\,x\,\e{x} + x^2$
+    \item $(x^2+2\,x)\,\e{x}$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $(x^2+2\,x)\,\e{x}$\\
+    Product rule: $(x^2)'\,\e{x} + x^2\,(\e{x})' = 2\,x\,\e{x} +
+    x^2\,\e{x}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is $\dfrac{\dd}{\dd x}\ln\bra{1+\e{x}}$?
+    \begin{enumerate}
+    \item $\e{x}/\bra{1+\e{x}}$
+    \item $1/\bra{1+\e{x}}$
+    \item $\e{x}\ln\bra{1+\e{x}}$
+    \item $1$\pause
+    \end{enumerate}
+  \item Answer: 1.\ $\e{x}/(1+\e{x})$\\
+    Chain rule with $g(x)=1+\e{x}$: $g'(x)/g(x)$.  Option 2 forgets
+    to multiply by $g'(x)$.  The answer is the logistic sigmoid, which
+    you will meet again\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is $\dfrac{\dd}{\dd x}\, 2^x$?
+    \begin{enumerate}
+    \item $x\,2^{x-1}$
+    \item $2^x$
+    \item $\ln(2)\,2^x$
+    \item $2^x/\ln(2)$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $\ln(2)\,2^x$\\
+    Write $2^x = \e{\ln(2)\,x}$ and use the chain rule.  Option 1 treats
+    $2^x$ as if it were $x^n$, but here the variable is in the
+    exponent\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Let $f(x)=x^3$ and $g(y)=f^{-1}(y)=y^{1/3}$.  Using
+    $g'(y)=1/f'(g(y))$, what is $g'(8)$?
+    \begin{enumerate}
+    \item $12$
+    \item $1/12$
+    \item $1/192$
+    \item $1/3$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $1/12$\\
+    $g(8)=2$ and $f'(2)=3\times2^2=12$.  Option 3 is $1/f'(8)$: the
+    slope of $f$ must be taken at $x=g(y)$, not at $y$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Take $f(\bm{x}) = x_1^2 + 3\,x_2$.  What is the derivative of
+    $f$ at $\bm{x}=(1,1)^\tr$ in the direction $\bm{u}=(0.6,0.8)^\tr$?
+    \begin{enumerate}
+    \item $5$
+    \item $3.4$
+    \item $2$
+    \item $3.6$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $3.6$\\
+    $\grad f = (2\,x_1, 3)^\tr = (2,3)^\tr$, so $\bm{u}^\tr\grad f =
+    0.6\times2 + 0.8\times3 = 3.6$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $f(\bm{x}+\epsilon\,\bm{u}) = f(\bm{x}) + \epsilon\,
+    \bm{u}^\tr\grad f(\bm{x}) + O(\epsilon^2)$.  In which directions
+    $\bm{u}$ does $f$ not change to first order?
+    \begin{enumerate}
+    \item $\bm{u}$ parallel to $\grad f(\bm{x})$
+    \item $\bm{u}$ perpendicular to $\grad f(\bm{x})$
+    \item $\bm{u}$ antiparallel to $\grad f(\bm{x})$
+    \item None, unless $\grad f(\bm{x})=\bm{0}$\pause
+    \end{enumerate}
+  \item Answer: 2.\ Perpendicular\\
+    Then $\bm{u}^\tr\grad f(\bm{x})=0$.  These directions run along the
+    contour of $f$ through $\bm{x}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item For a fixed vector $\bm{a}$, what is $\grad\, \bm{a}^\tr\bm{x}$?
+    \begin{enumerate}
+    \item $\bm{a}$
+    \item $\bm{x}$
+    \item $\bm{a}^\tr\bm{x}$
+    \item $(1,1,\ldots,1)^\tr$\pause
+    \end{enumerate}
+  \item Answer: 1.\ $\bm{a}$\\
+    $\bm{a}^\tr\bm{x} = \sum_j a_j\,x_j$, so its derivative with
+    respect to $x_i$ is $a_i$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item For a square matrix $\mat{M}$ (not necessarily symmetric), what
+    is $\grad\, \bm{x}^\tr\mat{M}\,\bm{x}$?
+    \begin{enumerate}
+    \item $\mat{M}\,\bm{x}$
+    \item $2\,\mat{M}\,\bm{x}$
+    \item $\bra{\mat{M}+\mat{M}^\tr}\bm{x}$
+    \item $\bm{x}^\tr\mat{M}$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $\bra{\mat{M}+\mat{M}^\tr}\bm{x}$\\
+    $\bm{x}$ appears twice, giving $\mat{M}\,\bm{x}$ and
+    $\mat{M}^\tr\bm{x}$.  It equals $2\,\mat{M}\,\bm{x}$ only when
+    $\mat{M}$ is symmetric\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\bm{g}:\mathbb{R}^3\rightarrow\mathbb{R}^2$.  What shape is its
+    Jacobian $\mat{J}$, with $J_{ij} = \partial g_i(\bm{x})/\partial x_j$?
+    \begin{enumerate}
+    \item $3\times2$
+    \item $2\times3$
+    \item $3\times3$
+    \item $6\times1$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $2\times3$\\
+    One row per output $g_i$ and one column per input $x_j$, so that
+    $\mat{J}\,\bm{u}$ maps a change of input in $\mathbb{R}^3$ to a
+    change of output in $\mathbb{R}^2$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 11}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $h(\bm{x}) = f(\bm{g}(\bm{x}))$, where $\bm{g}$ has Jacobian
+    $\mat{J}$.  What is $\grad_{\bm{x}} h(\bm{x})$?
+    \begin{enumerate}
+    \item $\mat{J}\,\grad_{\bm{g}} f$
+    \item $\grad_{\bm{g}} f$
+    \item $\mat{J}\,\mat{J}^\tr\grad_{\bm{g}} f$
+    \item $\mat{J}^\tr\grad_{\bm{g}} f$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $\mat{J}^\tr\grad_{\bm{g}} f$\\
+    Check the shapes: for $\bm{g}:\mathbb{R}^n\rightarrow\mathbb{R}^m$,
+    $\mat{J}$ is $m\times n$ and $\grad_{\bm{g}} f$ has $m$ components,
+    but $\grad_{\bm{x}} h$ needs $n$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 12}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\mat{A}$, $\mat{B}$ and $\mat{C}$ are $n\times n$ matrices.
+    Which is \emph{not} always equal to $\mathrm{tr}\,
+    \mat{A}\,\mat{B}\,\mat{C}$?
+    \begin{enumerate}
+    \item $\mathrm{tr}\, \mat{B}\,\mat{C}\,\mat{A}$
+    \item $\mathrm{tr}\, \mat{C}\,\mat{A}\,\mat{B}$
+    \item $\mathrm{tr}\, \mat{B}\,\mat{A}\,\mat{C}$
+    \item $\mathrm{tr}\, \mat{C}^\tr\mat{B}^\tr\mat{A}^\tr$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $\mathrm{tr}\, \mat{B}\,\mat{A}\,\mat{C}$\\
+    The trace is unchanged by \emph{cyclic} shifts (1 and 2) and by
+    transposing (4 is $\mathrm{tr}\,(\mat{A}\,\mat{B}\,\mat{C})^\tr$).
+    Swapping two neighbours is not a cyclic shift\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 13}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\mat{W}$ is $n\times m$, $\bm{a}\in\mathbb{R}^n$ and
+    $\bm{b}\in\mathbb{R}^m$.  What is
+    $\dfrac{\partial\, \bm{a}^\tr\mat{W}\,\bm{b}}{\partial\mat{W}}$?
+    \begin{enumerate}
+    \item $\bm{a}\,\bm{b}^\tr$
+    \item $\bm{b}\,\bm{a}^\tr$
+    \item $\bm{a}^\tr\mat{W}\,\bm{b}$
+    \item $\mat{W}$\pause
+    \end{enumerate}
+  \item Answer: 1.\ $\bm{a}\,\bm{b}^\tr$\\
+    $\bm{a}^\tr\mat{W}\,\bm{b} = \sum_{ij} a_i\,W_{ij}\,b_j$, so the
+    derivative with respect to $W_{ij}$ is $a_i\,b_j$.  The gradient
+    has the same shape as $\mat{W}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 14}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is $\dfrac{\partial\, \mathrm{tr}\,
+      \mat{A}\,\mat{X}\,\mat{B}}{\partial\mat{X}}$?
+    \begin{enumerate}
+    \item $\mat{A}\,\mat{B}$
+    \item $\mat{B}\,\mat{A}$
+    \item $\mat{B}^\tr\mat{A}^\tr$
+    \item $\mat{A}^\tr\mat{B}^\tr$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $\mat{A}^\tr\mat{B}^\tr$\\
+    $\mathrm{tr}\,\mat{A}\,\mat{U}\,\mat{B} = \mathrm{tr}\,
+    \mat{U}^\tr\mat{A}^\tr\mat{B}^\tr$, and the gradient is whatever
+    multiplies $\mat{U}^\tr$ inside the trace\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

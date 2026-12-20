@@ -1,0 +1,226 @@
+%% Self-test quiz for lectures/svd.tex -- build with ./build svd
+\input{preamble}
+
+\begin{document}
+
+\quiz{Singular Value Decomposition (SVD)}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\mat{X}$ is $5\times3$.  In the full SVD $\mat{X}=\mat{U}\,\mat{S}\,\mat{V}^\tr$, what are the sizes of $\mat{U}$, $\mat{S}$ and $\mat{V}$?
+    \begin{enumerate}
+    \item $5\times3$, $3\times3$, $3\times3$
+    \item $5\times5$, $5\times3$, $3\times3$
+    \item $3\times3$, $3\times5$, $5\times5$
+    \item $5\times5$, $3\times3$, $3\times3$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $5\times5$, $5\times3$, $3\times3$\\
+    $\mat{U}$ and $\mat{V}$ are square orthogonal matrices; $\mat{S}$ has
+    the shape of $\mat{X}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item The singular values of $\mat{X}$ are the square roots of the eigenvalues of
+    \begin{enumerate}
+    \item $\mat{X}$
+    \item $\mat{X}+\mat{X}^\tr$
+    \item $\mat{X}^\tr\mat{X}$ (or $\mat{X}\,\mat{X}^\tr$)
+    \item $\mat{X}^{-1}$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $\mat{X}^\tr\mat{X}$ (or $\mat{X}\,\mat{X}^\tr$)\\
+    $\mat{X}^\tr\mat{X}=\mat{V}\,(\mat{S}^\tr\mat{S})\,\mat{V}^\tr$, with
+    diagonal elements $s_i^2$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\mat{X}$ has singular values $4$, $1$ and $0$.  What is its rank?
+    \begin{enumerate}
+    \item $3$
+    \item $5$
+    \item $1$
+    \item $2$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $2$\\
+    The rank is the number of non-zero singular values\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\mat{X}$ has singular values $5$, $2$ and $0.5$.  What is the largest possible $\len{\mat{X}\,\bm{x}}_2$ with $\len{\bm{x}}_2=1$?
+    \begin{enumerate}
+    \item $5$
+    \item $7.5$
+    \item $2$
+    \item $\sqrt{29.25}$\pause
+    \end{enumerate}
+  \item Answer: 1.\ $5$\\
+    The largest singular value is the spectral norm.  Equality holds
+    for $\bm{x}=\bm{v}_{\max}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A square matrix has singular values $3$, $2$ and $0.5$.  What is $|\det(\mat{M})|$?
+    \begin{enumerate}
+    \item $5.5$
+    \item $3$
+    \item $6$
+    \item It cannot be found from the singular values\pause
+    \end{enumerate}
+  \item Answer: 2.\ $3$\\
+    $\det(\mat{U})$ and $\det(\mat{V})$ are $\pm1$, so
+    $\det(\mat{M})=\pm3\times2\times0.5$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A symmetric matrix has eigenvalues $2$ and $-3$.  What are its singular values?
+    \begin{enumerate}
+    \item $2$ and $-3$
+    \item $4$ and $9$
+    \item $3$ and $2$
+    \item $\sqrt{2}$ and $\sqrt{3}$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $3$ and $2$\\
+    For a symmetric matrix $s_i=|\lambda_i|$.  Singular values are never
+    negative\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item The SVD says that every linear map is
+    \begin{enumerate}
+    \item a rotation only
+    \item a scaling only
+    \item a projection followed by a rotation
+    \item a rotation, then a scaling along each axis, then another rotation\pause
+    \end{enumerate}
+  \item Answer: 4.\\
+    $\mat{V}^\tr$ rotates, $\mat{S}$ stretches or squashes each
+    coordinate (and changes dimension), $\mat{U}$ rotates\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In the Moore--Penrose pseudo-inverse $\mat{V}\,\mat{S}^+\mat{U}^\tr$, what is $S^+_{ii}$ when $s_i=0$?
+    \begin{enumerate}
+    \item $\infty$
+    \item $1$
+    \item $0$
+    \item It is undefined, so $\mat{X}^+$ does not exist\pause
+    \end{enumerate}
+  \item Answer: 3.\ $0$\\
+    The data say nothing about $\bm{w}$ along $\bm{v}_i$, so that
+    component is set to zero: this gives the smallest $\len{\bm{w}}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Ridge regression replaces $1/s_i$ by $s_i/(s_i^2+\eta)$.  With $\eta=0.1$ and $s_i=0.01$, which is it closest to?
+    \begin{enumerate}
+    \item $100$
+    \item $10$
+    \item $0.01$
+    \item $0.1$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $0.1$\\
+    $0.01/(0.0001+0.1)\approx0.1$, rather than $1/0.01=100$: small
+    singular values no longer amplify noise in $\bm{y}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Why do SVD libraries not compute the eigenvalues of $\mat{X}^\tr\mat{X}$?
+    \begin{enumerate}
+    \item It squares the condition number
+    \item $\mat{X}^\tr\mat{X}$ may not be symmetric
+    \item It gives the wrong singular values
+    \item $\mat{X}^\tr\mat{X}$ may not be square\pause
+    \end{enumerate}
+  \item Answer: 1.\ It squares the condition number\\
+    Small singular values get lost in rounding error when squared\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 11}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\mat{X}$ is $1000\times10$.  What shape is \texttt{U} from \texttt{np.linalg.svd(X, full\_matrices=False)}?
+    \begin{enumerate}
+    \item $1000\times1000$
+    \item $10\times10$
+    \item $1000\times10$
+    \item $10\times1000$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $1000\times10$\\
+    The economical form drops the 990 columns of $\mat{U}$ that have no
+    singular value\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

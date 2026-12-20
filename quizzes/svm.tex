@@ -1,0 +1,207 @@
+%% Self-test quiz for lectures/svm.tex -- build with ./build svm
+\input{preamble}
+
+\begin{document}
+
+\quiz{Support Vector Machines}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item The SVM minimises $\len{\hat{\bm{w}}}^2/2$, where $\len{\hat{\bm{w}}}=1/\margin$.  If $\len{\hat{\bm{w}}}=0.5$, what is the margin?
+    \begin{enumerate}
+    \item $0.5$
+    \item $2$
+    \item $4$
+    \item $0.25$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $2$\\
+    Minimising $\len{\hat{\bm{w}}}$ maximises the margin\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item For the quadratic kernel $K(\bm{x},\bm{y})=(\bm{x}^\tr\bm{y})^2$, what is $K(\bm{x},\bm{y})$ for $\bm{x}=(1,2)^\tr$, $\bm{y}=(3,1)^\tr$?
+    \begin{enumerate}
+    \item $5$
+    \item $10$
+    \item $13$
+    \item $25$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $25$\\
+    $\bm{x}^\tr\bm{y}=3+2=5$.  This equals
+    $\bm{\phi}(\bm{x})^\tr\bm{\phi}(\bm{y})$ with
+    $\bm{\phi}(\bm{x})=(x_1^2,x_2^2,\sqrt{2}\,x_1x_2)^\tr$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In the dual, which training points determine the classifier?
+    \begin{enumerate}
+    \item Only those with $\alpha_k>0$: the support vectors
+    \item All of them equally
+    \item Only those that are misclassified
+    \item Only those far from the boundary\pause
+    \end{enumerate}
+  \item Answer: 1.\\
+    The classifier is
+    $\mathrm{sgn}\bigl(\sum_k\alpha_k\,y_k\,K(\bm{x}_k,\bm{x})-b\bigr)$, and
+    $\alpha_k=0$ for points safely outside the margin\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item With an RBF kernel, $\bm{\phi}(\bm{x})$ is infinite-dimensional.  How can we still train an SVM?
+    \begin{enumerate}
+    \item We truncate $\bm{\phi}$ to a finite number of features
+    \item We cannot: RBF kernels only work for regression
+    \item The dual problem needs only $K(\bm{x}_k,\bm{x}_l)$, never $\bm{\phi}$
+    \item We solve the primal problem with gradient descent\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    This is the kernel trick.  The dual has one variable per training
+    point\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Why is any local maximum of the dual objective $\mathcal{L}(\bm{\alpha})$ global?
+    \begin{enumerate}
+    \item Its Hessian is negative semi-definite, so it is concave
+    \item There is only one support vector
+    \item The constraints are linear
+    \item The kernel is symmetric\pause
+    \end{enumerate}
+  \item Answer: 1.\\
+    $\bm{v}^\tr\mat{H}\,\bm{v}=-\len{\sum_kv_k\,y_k\,\bm{\phi}(\bm{x}_k)}^2\le0$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In a soft-margin SVM, what happens as $C$ increases?
+    \begin{enumerate}
+    \item More points are allowed inside the margin
+    \item The margin always gets wider
+    \item The kernel changes
+    \item Slack is punished more, so it behaves more like a hard-margin SVM\pause
+    \end{enumerate}
+  \item Answer: 4.\\
+    We minimise $\len{\bm{w}}^2/2+C\sum_ks_k$.  The dual constraint
+    becomes $0\le\alpha_k\le C$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Why does Sequential Minimal Optimisation (SMO) change two multipliers at a time?
+    \begin{enumerate}
+    \item It is faster than changing one
+    \item Each class needs one
+    \item To keep $\sum_k y_k\,\alpha_k=0$ satisfied
+    \item To keep $\alpha_k\le C$\pause
+    \end{enumerate}
+  \item Answer: 3.\ To keep $\sum_k y_k\,\alpha_k=0$ satisfied\\
+    Changing one $\alpha_k$ on its own would break the equality
+    constraint\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item One feature is in metres and another in millimetres.  Why rescale them before training an SVM?
+    \begin{enumerate}
+    \item SVMs need integer features
+    \item It speeds up the kernel computation
+    \item The maximum-margin plane depends on distances, which rescaling changes
+    \item It makes the problem convex\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    Scale each feature, e.g.\ to unit variance, unless you know which
+    features matter\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item An all-pairs SVM for 5 classes needs how many classifiers?
+    \begin{enumerate}
+    \item $5$
+    \item $10$
+    \item $20$
+    \item $25$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $10$\\
+    One for each pair: $5\times4/2=10$.  One-versus-all needs 5\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item How is the hyper-parameter $C$ usually chosen?
+    \begin{enumerate}
+    \item Set $C=1$
+    \item Make $C$ as large as possible
+    \item Choose it to minimise the training error
+    \item A grid search over many orders of magnitude, scored on a validation set\pause
+    \end{enumerate}
+  \item Answer: 4.\\
+    Good values range from about $2^{-5}$ to $2^{15}$; the training error
+    usually keeps falling as $C$ grows\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

@@ -1,0 +1,226 @@
+%% Self-test quiz for lectures/gaussianProcesses.tex -- build with ./build gaussianProcesses
+\input{preamble}
+
+\begin{document}
+
+\quiz{Gaussian Processes}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is a Gaussian process?
+    \begin{enumerate}
+    \item A Gaussian distribution over a single number
+    \item A probability distribution over functions
+    \item A neural network with Gaussian weights
+    \item An optimisation algorithm\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    Any finite set of function values $f(\bm{x}_1),\ldots,f(\bm{x}_n)$
+    is jointly Gaussian\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What condition must the covariance function $k(\bm{x},\bm{y})$ satisfy?
+    \begin{enumerate}
+    \item It must be positive everywhere
+    \item It must be stationary
+    \item It must be positive semi-definite
+    \item It must be differentiable\pause
+    \end{enumerate}
+  \item Answer: 3.\ It must be positive semi-definite\\
+    It is a covariance, just as SVM kernels must be positive
+    semi-definite\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which kernel gives the roughest sample functions?
+    \begin{enumerate}
+    \item Squared exponential
+    \item Constant
+    \item Squared exponential with a large $\ell$
+    \item Ornstein--Uhlenbeck, $\e{-\len{\bm{x}-\bm{y}}/\ell}$\pause
+    \end{enumerate}
+  \item Answer: 4.\ Ornstein--Uhlenbeck, $\e{-\len{\bm{x}-\bm{y}}/\ell}$\\
+    Its samples are continuous but nowhere smooth; squared-exponential
+    samples are infinitely differentiable\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What happens to samples from a squared-exponential GP as the length scale $\ell$ increases?
+    \begin{enumerate}
+    \item They vary more slowly (smoother)
+    \item They vary more quickly
+    \item Their variance grows
+    \item Nothing\pause
+    \end{enumerate}
+  \item Answer: 1.\ They vary more slowly (smoother)\\
+    Points within about $\ell$ of each other are strongly correlated\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A zero-mean GP with a squared-exponential kernel predicts at $\bm{x}_*$, far from all the data.  What does it predict?
+    \begin{enumerate}
+    \item The value at the nearest data point
+    \item Mean about 0, with the prior variance $k_*$
+    \item A linear extrapolation of the data
+    \item Mean 0 and variance 0\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    $\bm{k}_*\approx\bm{0}$ there, so the data have no influence.  Put
+    trends into the model (kernel or mean)\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item The noise is zero and we have observed $f$ at $\bm{x}_*$.  What is the posterior variance at $\bm{x}_*$?
+    \begin{enumerate}
+    \item $0$
+    \item $k_*$
+    \item $\sigma^2$
+    \item $1$\pause
+    \end{enumerate}
+  \item Answer: 1.\ $0$\\
+    The GP passes exactly through noise-free observations\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In the log evidence, what does $-\tfrac{1}{2}\log|\mat{K}+\sigma^2\mat{I}|$ measure?
+    \begin{enumerate}
+    \item How well the model fits the data
+    \item The complexity of the model
+    \item The noise
+    \item Nothing: it is a constant\pause
+    \end{enumerate}
+  \item Answer: 2.\ The complexity of the model\\
+    $-\tfrac{1}{2}\bm{y}^\tr(\mat{K}+\sigma^2\mat{I})^{-1}\bm{y}$ measures the
+    fit; the last term, $-\tfrac{m}{2}\log(2\pi)$, is constant\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is ML-II?
+    \begin{enumerate}
+    \item Training the GP twice
+    \item Integrating over the hyper-parameters
+    \item Choosing the hyper-parameters that maximise the evidence $p(\mathcal{D}\mid\bm{\phi})$
+    \item Maximising the likelihood of the function values\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    Integrating them out is usually intractable, so we take the most
+    likely ones (and it can over-fit)\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item How does the cost of exact GP regression grow with the number of training points $m$?
+    \begin{enumerate}
+    \item $O(m)$
+    \item $O(m^2)$
+    \item $O(m\log m)$
+    \item $O(m^3)$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $O(m^3)$\\
+    It solves with an $m\times m$ matrix: fine up to about $10^4$
+    points\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which kernel is stationary?
+    \begin{enumerate}
+    \item $\e{-\len{\bm{x}-\bm{y}}/\ell}$
+    \item $\bm{x}^\tr\bm{y}$
+    \item $(1+\bm{x}^\tr\bm{y})^2$
+    \item $c_0^2+c_1^2\,t\,t'$\pause
+    \end{enumerate}
+  \item Answer: 1.\ $\e{-\len{\bm{x}-\bm{y}}/\ell}$\\
+    It depends only on $\bm{x}-\bm{y}$ (and here only on
+    $\len{\bm{x}-\bm{y}}$, so it is also isotropic)\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 11}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In the CO$_2$ model, why multiply an SE kernel by a periodic kernel?
+    \begin{enumerate}
+    \item To make the kernel positive semi-definite
+    \item To speed up the computation
+    \item To remove the trend
+    \item To get a yearly cycle whose shape changes slowly\pause
+    \end{enumerate}
+  \item Answer: 4.\\
+    Adding kernels adds independent effects; multiplying lets one
+    modulate the other\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

@@ -1,0 +1,245 @@
+%% Self-test quiz for lectures/introduction.tex -- build with ./build introduction
+\input{preamble}
+
+\begin{document}
+
+\quiz{Introduction}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\mat{M}\in\mathbb{R}^{2\times3}$.  For which vectors $\bm{x}$ is $\mat{M}\,\bm{x}$ defined?
+    \begin{enumerate}
+    \item $\bm{x}\in\mathbb{R}^2$
+    \item $\bm{x}\in\mathbb{R}^3$
+    \item $\bm{x}\in\mathbb{R}^6$
+    \item $\bm{x}\in\mathbb{R}^5$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $\bm{x}\in\mathbb{R}^3$\\
+    $\mat{M}$ has 3 columns, so it acts on vectors with 3 components
+    and returns a vector in $\mathbb{R}^2$ (one entry per row)\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\mat{A}$ is $4\times3$ and $\mat{B}$ is $3\times5$.  What size is $\mat{A}\,\mat{B}$?
+    \begin{enumerate}
+    \item $3\times3$
+    \item $5\times4$
+    \item $4\times5$
+    \item It is not defined\pause
+    \end{enumerate}
+  \item Answer: 3.\ $4\times5$\\
+    The inner sizes (3 and 3) must match; the outer sizes give the
+    result.  $\mat{B}\,\mat{A}$ would not be defined\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which of these is always equal to $(\mat{A}\,\mat{B})^\tr$?
+    \begin{enumerate}
+    \item $\mat{A}^\tr\mat{B}^\tr$
+    \item $\mat{B}^\tr\mat{A}^\tr$
+    \item $\mat{B}\,\mat{A}$
+    \item $\mat{A}\,\mat{B}$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $\mat{B}^\tr\mat{A}^\tr$\\
+    Transposing reverses the order of a product\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\bm{a},\bm{b}\in\mathbb{R}^3$ are column vectors.  What are the sizes of $\bm{a}^\tr\bm{b}$ and $\bm{a}\,\bm{b}^\tr$?
+    \begin{enumerate}
+    \item Both $1\times1$
+    \item $3\times3$ and $1\times1$
+    \item $3\times1$ and $1\times3$
+    \item $1\times1$ and $3\times3$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $1\times1$ and $3\times3$\\
+    Inner product: $(1\times3)(3\times1)$ is a number.  Outer product:
+    $(3\times1)(1\times3)$ is a matrix\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is $\len{\bm{x}}_2$ for $\bm{x}=(3,4)^\tr$?
+    \begin{enumerate}
+    \item $7$
+    \item $25$
+    \item $5$
+    \item $12$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $5$\\
+    $\sqrt{3^2+4^2}=\sqrt{25}=5$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\det(\mat{A})=2$ and $\det(\mat{B})=3$.  What is $\det(\mat{A}\,\mat{B})$?
+    \begin{enumerate}
+    \item $6$
+    \item $5$
+    \item $3/2$
+    \item It depends on $\mat{A}$ and $\mat{B}$\pause
+    \end{enumerate}
+  \item Answer: 1.\ $6$\\
+    Applying $\mat{B}$ scales volumes by 3, then $\mat{A}$ scales them
+    by 2\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A square matrix $\mat{M}$ has $\det(\mat{M})=0$.  What does that mean?
+    \begin{enumerate}
+    \item $\mat{M}$ is the zero matrix
+    \item $\mat{M}$ is a reflection
+    \item $\mat{M}$ squashes space onto a lower-dimensional subspace
+    \item $\mat{M}$ preserves volumes\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    A singular matrix maps every volume to zero volume.  It need not be
+    zero: $\bigl(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\bigr)$ is singular\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which of these is true for all square matrices of the same size?
+    \begin{enumerate}
+    \item $\mat{A}\,\mat{B}=\mat{B}\,\mat{A}$
+    \item $(\mat{A}\,\mat{B})^\tr=\mat{A}^\tr\mat{B}^\tr$
+    \item $\det(\mat{A}+\mat{B})=\det(\mat{A})+\det(\mat{B})$
+    \item $(\mat{A}\,\mat{B})\,\mat{C}=\mat{A}\,(\mat{B}\,\mat{C})$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $(\mat{A}\,\mat{B})\,\mat{C}=\mat{A}\,(\mat{B}\,\mat{C})$\\
+    Matrix multiplication is associative but in general not commutative\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which function $f:\mathbb{R}^n\rightarrow\mathbb{R}^n$ is linear?
+    \begin{enumerate}
+    \item $f(\bm{x})=3\,\bm{x}+\bm{1}$
+    \item $f(\bm{x})=\mat{A}\,\bm{x}$
+    \item $f(\bm{x})=\len{\bm{x}}\,\bm{x}$
+    \item $f(\bm{x})=(x_1^2,\ldots,x_n^2)^\tr$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $f(\bm{x})=\mat{A}\,\bm{x}$\\
+    The first fails $f(c\,\bm{x})=c\,f(\bm{x})$: it gives
+    $f(\bm{0})\ne\bm{0}$.  Adding a constant makes a map \emph{affine},
+    not linear\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item At a point $\bm{x}^*$, in which direction does the gradient $\grad f(\bm{x}^*)$ point?
+    \begin{enumerate}
+    \item Along the contour of $f$
+    \item Where $f$ increases fastest, perpendicular to the contour
+    \item Where $f$ decreases fastest
+    \item Towards the minimum of $f$\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    Its negative points where $f$ decreases fastest, but only locally:
+    not, in general, towards the minimum\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 11}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\av{X}=5$.  What is $\av{3\,X+2}$?
+    \begin{enumerate}
+    \item $15$
+    \item $5$
+    \item $17$
+    \item It depends on the distribution of $X$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $17$\\
+    Expectations are linear: $3\,\av{X}+\av{2}=15+2$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 12}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $X$ is a continuous random variable with density $f_X(x)$.  Which is true?
+    \begin{enumerate}
+    \item $f_X(x)\le1$ for all $x$
+    \item $\Prob{X=x}=f_X(x)$
+    \item $\sum_x f_X(x)=1$
+    \item $f_X(x)$ can be bigger than 1\pause
+    \end{enumerate}
+  \item Answer: 4.\ $f_X(x)$ can be bigger than 1\\
+    A density is a probability per unit length.  Uniform on $[0,0.1]$
+    has density 10.  It is the integral of $f_X$ that equals 1\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

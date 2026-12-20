@@ -1,0 +1,226 @@
+%% Self-test quiz for lectures/gaussianIntegrals.tex -- build with ./build gaussianIntegrals
+\input{preamble}
+
+\begin{document}
+
+\quiz{Gaussian Integrals}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is $\int_{-\infty}^\infty\e{-x^2/2}\,\dd x$?
+    \begin{enumerate}
+    \item $\sqrt{\pi}$
+    \item $\sqrt{2\pi}$
+    \item $2\pi$
+    \item $1$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $\sqrt{2\pi}$\\
+    Square it, change to polar coordinates, and the integral becomes
+    $2\pi$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is the density $\mathcal{N}(x\mid0,0.01)$ at $x=0$ (standard deviation $0.1$)?
+    \begin{enumerate}
+    \item $0.1$
+    \item $0.04$
+    \item $1$
+    \item About $4$\pause
+    \end{enumerate}
+  \item Answer: 4.\ About $4$\\
+    $1/(\sqrt{2\pi}\times0.1)\approx3.99$.  Densities are not
+    probabilities and can exceed 1\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Using $\int\e{-\frac{a}{2}x^2+b\,x}\,\dd x=\sqrt{2\pi/a}\;\e{b^2/(2a)}$, what is $\int_{-\infty}^\infty\e{-x^2+2x}\,\dd x$?
+    \begin{enumerate}
+    \item $\sqrt{\pi}$
+    \item $\sqrt{2\pi}\,\e{2}$
+    \item $\sqrt{\pi}\,\e{}$
+    \item $\e{}$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $\sqrt{\pi}\,\e{}$\\
+    Here $a=2$ and $b=2$, so $\sqrt{2\pi/2}\;\e{4/4}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $X\sim\mathcal{N}(1,4)$ and $Y\sim\mathcal{N}(2,9)$ are independent.  What is the distribution of $X+Y$?
+    \begin{enumerate}
+    \item $\mathcal{N}(3,5)$
+    \item $\mathcal{N}(3,25)$
+    \item $\mathcal{N}(2,13)$
+    \item $\mathcal{N}(3,13)$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $\mathcal{N}(3,13)$\\
+    Means add and variances add (not standard deviations).  The MGFs
+    multiply\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\bm{x}\sim\mathcal{N}(\bm{0},\mat{I})$ in $\mathbb{R}^2$ and $z=x_1+x_2$.  What is the distribution of $z$?
+    \begin{enumerate}
+    \item $\mathcal{N}(0,2)$
+    \item $\mathcal{N}(0,1)$
+    \item $\mathcal{N}(0,4)$
+    \item It is not Gaussian\pause
+    \end{enumerate}
+  \item Answer: 1.\ $\mathcal{N}(0,2)$\\
+    $z=\mat{W}\bm{x}$ with $\mat{W}=(1,1)$, so the variance is
+    $\mat{W}\,\mat{I}\,\mat{W}^\tr=2$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $(x_1,x_2,x_3)$ is jointly Gaussian with mean $\bm{\mu}$ and covariance $\mat{\Sigma}$.  How do you get the distribution of $(x_1,x_3)$?
+    \begin{enumerate}
+    \item Invert $\mat{\Sigma}$, then strike out row and column 2
+    \item Strike out row and column 2 of $\bm{\mu}$ and $\mat{\Sigma}$
+    \item Set $x_2=0$ and condition
+    \item It cannot be done in closed form\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    Marginalising a Gaussian is that easy.  (Striking out from
+    $\mat{\Sigma}^{-1}$ instead would give the conditional precision)\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $(z_1,z_2)$ has mean $\bm{0}$, $\Sigma_{11}=4$, $\Sigma_{12}=2$, $\Sigma_{22}=2$.  We observe $z_2=1$.  What are the mean and variance of $z_1$?
+    \begin{enumerate}
+    \item Mean 1, variance 4
+    \item Mean 2, variance 2
+    \item Mean 1, variance 2
+    \item Mean 0.5, variance 3\pause
+    \end{enumerate}
+  \item Answer: 3.\ Mean 1, variance 2\\
+    Mean $\Sigma_{12}\Sigma_{22}^{-1}z_2=1$; variance
+    $\Sigma_{11}-\Sigma_{12}^2/\Sigma_{22}=4-2$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item How does the conditional covariance of $\bm{z}_1$ given $\bm{z}_2$ depend on the observed value of $\bm{z}_2$?
+    \begin{enumerate}
+    \item It does not depend on it
+    \item It grows with $\len{\bm{z}_2}$
+    \item It shrinks with $\len{\bm{z}_2}$
+    \item It equals $\bm{z}_2\bm{z}_2^\tr$\pause
+    \end{enumerate}
+  \item Answer: 1.\ It does not depend on it\\
+    $\mat{\Sigma}_{11}-\mat{\Sigma}_{12}\mat{\Sigma}_{22}^{-1}\mat{\Sigma}_{21}$:
+    only the mean moves with the observation\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Prior $x\sim\mathcal{N}(10,4)$; we measure $y=x+\epsilon=14$ with noise variance 4.  What is the posterior?
+    \begin{enumerate}
+    \item $\mathcal{N}(14,4)$
+    \item $\mathcal{N}(12,4)$
+    \item $\mathcal{N}(12,8)$
+    \item $\mathcal{N}(12,2)$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $\mathcal{N}(12,2)$\\
+    Equal variances, so the mean goes halfway.  Precisions add:
+    $1/4+1/4=1/2$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Sensor 1 reads $10$ (noise variance 1); sensor 2 reads $20$ (noise variance 4).  With a flat prior, what is the best estimate?
+    \begin{enumerate}
+    \item $15$
+    \item $12$
+    \item $10$
+    \item $14$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $12$\\
+    A precision-weighted average: $(10/1+20/4)/(1+1/4)=15/1.25$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 11}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Two quantities have correlation $\rho=0.5$.  $x_1$ is 2 standard deviations above its mean.  What is the prediction for $x_2$?
+    \begin{enumerate}
+    \item 2 standard deviations above its mean
+    \item At its mean
+    \item 1 standard deviation above its mean
+    \item 0.5 standard deviations above its mean\pause
+    \end{enumerate}
+  \item Answer: 3.\ 1 standard deviation above its mean\\
+    In standard units the prediction is $\rho$ times as far out:
+    regression to the mean\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

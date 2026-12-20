@@ -1,0 +1,206 @@
+%% Self-test quiz for lectures/pca.tex -- build with ./build pca
+\input{preamble}
+
+\begin{document}
+
+\quiz{Principal Component Analysis (PCA)}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\bm{v}$ is a unit eigenvector of the covariance matrix $\mat{C}$ with eigenvalue $\lambda$.  What is the variance of the data in direction $\bm{v}$?
+    \begin{enumerate}
+    \item $\sqrt{\lambda}$
+    \item $\lambda$
+    \item $\lambda^2$
+    \item $1/\lambda$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $\lambda$\\
+    $\sigma^2=\bm{v}^\tr\mat{C}\,\bm{v}=\lambda\,\bm{v}^\tr\bm{v}=\lambda$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is the first principal component?
+    \begin{enumerate}
+    \item The mean of the data
+    \item The eigenvector of $\mat{C}$ with the smallest eigenvalue
+    \item The eigenvector of $\mat{C}$ with the largest eigenvalue
+    \item The first feature\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    It is the direction in which the data vary most\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which is true of the eigenvalues of a covariance matrix?
+    \begin{enumerate}
+    \item They can be negative
+    \item They are always strictly positive
+    \item They are all equal
+    \item They are never negative\pause
+    \end{enumerate}
+  \item Answer: 4.\ They are never negative\\
+    $\bm{v}^\tr\mat{C}\,\bm{v}=\len{\mat{X}^\tr\bm{v}}^2\ge0$: $\mat{C}$ is
+    positive semi-definite.  Zero eigenvalues do occur\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item We have $m=10$ data points in $p=50$ dimensions.  How many zero eigenvalues does the covariance matrix have?
+    \begin{enumerate}
+    \item None
+    \item Exactly 40
+    \item At least 41
+    \item At least 50\pause
+    \end{enumerate}
+  \item Answer: 3.\ At least 41\\
+    After subtracting the mean, 10 points span at most a 9-dimensional
+    subspace, so the rank is at most 9\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item PCA keeps the top $k$ eigenvectors.  What is the squared reconstruction error?
+    \begin{enumerate}
+    \item Zero
+    \item The sum of the discarded eigenvalues
+    \item The largest discarded eigenvalue
+    \item The sum of the kept eigenvalues\pause
+    \end{enumerate}
+  \item Answer: 2.\ The sum of the discarded eigenvalues\\
+    Each discarded direction loses its variance, which is its
+    eigenvalue\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\mat{C}$ has eigenvalues 9 and 4.  What are the radii of the ellipse $\bm{x}^\tr\mat{C}^{-1}\bm{x}=1$?
+    \begin{enumerate}
+    \item $3$ and $2$
+    \item $9$ and $4$
+    \item $1/3$ and $1/2$
+    \item $81$ and $16$\pause
+    \end{enumerate}
+  \item Answer: 1.\ $3$ and $2$\\
+    Along eigenvector $\bm{v}_i$, $\bm{x}=r\,\bm{v}_i$ gives $r^2/\lambda_i=1$,
+    so $r=\sqrt{\lambda_i}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\mat{X}$ is $p\times m$.  How are $\mat{C}=\mat{X}\,\mat{X}^\tr$ and $\mat{D}=\mat{X}^\tr\mat{X}$ related?
+    \begin{enumerate}
+    \item They are the same size
+    \item They have the same eigenvectors
+    \item They have the same non-zero eigenvalues
+    \item One is the inverse of the other\pause
+    \end{enumerate}
+  \item Answer: 3.\ They have the same non-zero eigenvalues\\
+    $\mat{C}$ is $p\times p$ and $\mat{D}$ is $m\times m$, but if
+    $\mat{D}\,\bm{v}=\lambda\,\bm{v}$ then $\mat{C}\,(\mat{X}\,\bm{v})=\lambda\,\mat{X}\,\bm{v}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Following on: $\bm{v}$ is an eigenvector of $\mat{D}$.  Which is the corresponding eigenvector of $\mat{C}$?
+    \begin{enumerate}
+    \item $\bm{v}$
+    \item $\mat{X}^\tr\bm{v}$
+    \item $\mat{D}\,\bm{v}$
+    \item $\mat{X}\,\bm{v}$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $\mat{X}\,\bm{v}$\\
+    $\mat{X}\,\bm{v}$ has $p$ components, as an eigenvector of
+    $\mat{C}$ must.  Normalise it before use\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item PCA on $m=1000$ images of $p=65\,536$ pixels.  Which matrix should you find the eigenvectors of?
+    \begin{enumerate}
+    \item The $1000\times1000$ dual matrix $\mat{X}^\tr\mat{X}$
+    \item The $65\,536\times65\,536$ covariance matrix
+    \item Either: the cost is the same
+    \item Neither: PCA cannot be done when $p>m$\pause
+    \end{enumerate}
+  \item Answer: 1.\ The $1000\times1000$ dual matrix $\mat{X}^\tr\mat{X}$\\
+    The covariance matrix has over $4\times10^9$ elements.  When
+    $p\gg m$, work in the dual space\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item The projection matrix $\mat{P}$ has rows $\bm{v}_1^\tr,\ldots,\bm{v}_k^\tr$.  How many components does $\bm{z}=\mat{P}\,(\bm{x}-\bm{\mu})$ have?
+    \begin{enumerate}
+    \item $p$
+    \item $k$
+    \item $m$
+    \item $k\times p$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $k$\\
+    $\mat{P}$ is $k\times p$, so it maps a $p$-dimensional input to $k$
+    new features\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

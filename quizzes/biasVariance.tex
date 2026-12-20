@@ -1,0 +1,205 @@
+%% Self-test quiz for lectures/biasVariance.tex -- build with ./build biasVariance
+\input{preamble}
+
+\begin{document}
+
+\quiz{Bias and Variance}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is the \emph{mean machine} $\hat{f}_m(\bm{x})$?
+    \begin{enumerate}
+    \item The machine trained on the largest data set
+    \item The average of $\hat{f}(\bm{x}\mid\bm{\theta}_{\mathcal{D}})$ over all training sets of size $m$
+    \item The machine with the median generalisation loss
+    \item The machine with the fewest parameters\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    In practice we only have one data set; the mean machine is a
+    thinking tool\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A machine is too simple to capture the function we want to learn.  What do we expect?
+    \begin{enumerate}
+    \item Low bias, high variance
+    \item High bias, high variance
+    \item High bias, low variance
+    \item Low bias, low variance\pause
+    \end{enumerate}
+  \item Answer: 3.\ High bias, low variance\\
+    Different training sets give nearly the same (wrong) machine\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In the bias-variance derivation, why does the cross term vanish?
+    \begin{enumerate}
+    \item The noise has zero mean
+    \item The bias is zero
+    \item $\av[\mathcal{D}]{\hat{f}(\bm{x}\mid\bm{\theta}_{\mathcal{D}})-\hat{f}_m(\bm{x})}=0$
+    \item The loss is convex\pause
+    \end{enumerate}
+  \item Answer: 3.\ $\av[\mathcal{D}]{\hat{f}(\bm{x}\mid\bm{\theta}_{\mathcal{D}})-\hat{f}_m(\bm{x})}=0$\\
+    The second factor, $\hat{f}_m(\bm{x})-y$, does not depend on
+    $\mathcal{D}$, and the first averages to zero by definition of $\hat{f}_m$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item We estimate a mean $\theta=2$ using $\hat{\theta}=c\,\bar{x}$, where $\sigma^2/m=4$.  What is the best $c$?
+    \begin{enumerate}
+    \item $1$
+    \item $0$
+    \item $0.25$
+    \item $0.5$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $0.5$\\
+    $c^*=\theta^2/(\theta^2+\sigma^2/m)=4/8$.  A biased estimator wins;
+    in practice we choose $c$ by validation, as we do not know $\theta$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Targets have noise of variance $\sigma^2$.  What can a better learning machine do about the noise term?
+    \begin{enumerate}
+    \item Remove it with more parameters
+    \item Remove it with more data
+    \item Halve it with an ensemble
+    \item Nothing: it is the same for every machine\pause
+    \end{enumerate}
+  \item Answer: 4.\\
+    $\bar{L}_G=\text{noise}+\text{bias}^2+\text{variance}$; only the last two
+    depend on the machine\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In least squares ($\eta=0$), with noise variance $\sigma^2=1$, what is the variance of the weight component along a singular direction with $s_k=0.1$?
+    \begin{enumerate}
+    \item $0.1$
+    \item $1$
+    \item $10$
+    \item $100$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $100$\\
+    $\sigma^2/s_k^2$.  Small singular values (ill-conditioning) make the
+    variance huge\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What happens as we increase the ridge parameter $\eta$?
+    \begin{enumerate}
+    \item The bias rises and the variance falls
+    \item The bias falls and the variance rises
+    \item Both fall
+    \item Both rise\pause
+    \end{enumerate}
+  \item Answer: 1.\ The bias rises and the variance falls\\
+    Each component is shrunk by $s_k^2/(s_k^2+\eta)$, most in the
+    directions with small $s_k$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item An ensemble averages $M=10$ \emph{uncorrelated} predictors, each with variance $s^2$.  What is the variance of the average?
+    \begin{enumerate}
+    \item $s^2$
+    \item $s^2/10$
+    \item $s^2/\sqrt{10}$
+    \item $10\,s^2$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $s^2/10$\\
+    $\rho\,s^2+(1-\rho)\,s^2/M$ with $\rho=0$.  The bias is unchanged\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Ensemble members each have variance $s^2=1$ and pairwise correlation $\rho=0.3$.  What is the variance of the average as $M\rightarrow\infty$?
+    \begin{enumerate}
+    \item $0$
+    \item $0.7$
+    \item $0.3$
+    \item $1$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $0.3$\\
+    Correlation sets a floor $\rho\,s^2$: we want members that are
+    good \emph{and} different\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Why do random forests choose each split from a random subset of features?
+    \begin{enumerate}
+    \item To make each tree more accurate
+    \item To make the trees less correlated
+    \item To reduce the bias
+    \item To save memory\pause
+    \end{enumerate}
+  \item Answer: 2.\ To make the trees less correlated\\
+    Each tree is worse, but the average has lower variance\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

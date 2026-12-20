@@ -1,0 +1,204 @@
+%% Self-test quiz for lectures/entropy.tex -- build with ./build entropy
+\input{preamble}
+
+\begin{document}
+
+\quiz{Entropy}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is the entropy of a fair 8-sided die?
+    \begin{enumerate}
+    \item $8$ bits
+    \item $1$ bit
+    \item $3$ bits
+    \item $2.585$ bits\pause
+    \end{enumerate}
+  \item Answer: 3.\ $3$ bits\\
+    $\log_2(8)$: all eight outcomes are equally likely\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $X$ takes three values with probabilities $1/2$, $1/4$ and $1/4$.  What is $H_X$?
+    \begin{enumerate}
+    \item $1$ bit
+    \item $1.5$ bits
+    \item $\log_2(3)\approx1.585$ bits
+    \item $2$ bits\pause
+    \end{enumerate}
+  \item Answer: 2.\ $1.5$ bits\\
+    $\tfrac{1}{2}\times1+\tfrac{1}{4}\times2+\tfrac{1}{4}\times2$.  Less than
+    $\log_2(3)$, as the outcomes are not equally likely\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is the largest possible entropy of a random variable with 5 outcomes?
+    \begin{enumerate}
+    \item $5$ bits
+    \item $1$ bit
+    \item $\log_2(5)\approx2.32$ bits
+    \item There is no maximum\pause
+    \end{enumerate}
+  \item Answer: 3.\ $\log_2(5)\approx2.32$ bits\\
+    $H_X\le\log_2(K)$, with equality only for the uniform distribution\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $X$ and $Y$ are independent with $H_X=2$ bits and $H_Y=3$ bits.  What is $H_{(X,Y)}$?
+    \begin{enumerate}
+    \item $6$ bits
+    \item $3$ bits
+    \item $1$ bit
+    \item $5$ bits\pause
+    \end{enumerate}
+  \item Answer: 4.\ $5$ bits\\
+    For independent variables, $\log\Prob{X,Y}=\log\Prob{X}+\log\Prob{Y}$,
+    so entropies add\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Batching many messages, each with 5 equally likely outcomes, how many bits per message do we need?
+    \begin{enumerate}
+    \item About $2.32$
+    \item $3$
+    \item $5$
+    \item $2$\pause
+    \end{enumerate}
+  \item Answer: 1.\ About $2.32$\\
+    $\log_2(5)$.  Three messages at once have 125 outcomes and fit in 7
+    bits, $2.33$ per message\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $H_X=2.3$ bits.  What is the expected length of a Huffman code for $X$?
+    \begin{enumerate}
+    \item Exactly $2.3$ bits
+    \item Less than $2.3$ bits
+    \item Between $2.3$ and $3.3$ bits
+    \item More than $3.3$ bits\pause
+    \end{enumerate}
+  \item Answer: 3.\ Between $2.3$ and $3.3$ bits\\
+    No code beats the entropy, and Huffman is within one bit of it\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item An entropy is 1 nat.  About how many bits is that?
+    \begin{enumerate}
+    \item $0.69$
+    \item $2.72$
+    \item $1$
+    \item $1.44$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $1.44$\\
+    1 nat is $\log_2(\e{})\approx1.44$ bits (natural logs give nats)\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is the maximum-entropy density on $\mathbb{R}$ with a given mean and variance?
+    \begin{enumerate}
+    \item The normal distribution
+    \item The uniform distribution
+    \item The exponential distribution
+    \item A point mass at the mean\pause
+    \end{enumerate}
+  \item Answer: 1.\ The normal distribution\\
+    The Lagrangian gives $f_X(x)=\e{-1+\lambda_0+\lambda_1x+\lambda_2x^2}$, a
+    Gaussian\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Softmax $p_i\propto\e{s_i/T}$.  What happens as the temperature $T\rightarrow0$?
+    \begin{enumerate}
+    \item The probabilities become uniform
+    \item All the probability goes on the largest score
+    \item The probabilities become $s_i/\sum_js_j$
+    \item Nothing changes\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    As $T\rightarrow\infty$ they become uniform.  $T$ is (the inverse
+    of) a Lagrange multiplier\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $N$ balls go into $K$ boxes.  Why is the maximum-entropy arrangement the one we expect for large $N$?
+    \begin{enumerate}
+    \item It is the only arrangement possible
+    \item It has overwhelmingly the most ways of happening: $W\approx C\,\e{N\,H}$
+    \item It has the lowest energy
+    \item Entropy always decreases\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    By Stirling's approximation, the number of configurations grows
+    exponentially with $N$ times the entropy\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

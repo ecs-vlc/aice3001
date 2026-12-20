@@ -1,0 +1,225 @@
+%% Self-test quiz for lectures/ProbabilisticInference.tex -- build with ./build ProbabilisticInference
+\input{preamble}
+
+\begin{document}
+
+\quiz{Probabilistic Inference}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What does a \emph{generative} model describe?
+    \begin{enumerate}
+    \item How the features and output are generated together, $\Prob{\bm{X},Y}$
+    \item Only the prediction $\Prob{Y\mid\bm{X}}$
+    \item Only the features, $\Prob{\bm{X}}$
+    \item The decision boundary\pause
+    \end{enumerate}
+  \item Answer: 1.\\
+    We can still discriminate with it:
+    $\Prob{Y\mid\bm{X}}=\Prob{\bm{X},Y}/\sum_Y\Prob{\bm{X},Y}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Reviews: $\theta_j\sim\mathrm{Beta}(20,5)$.  Product $C$ has 0 positive reviews out of 5.  What is its posterior mean rate?
+    \begin{enumerate}
+    \item $0$
+    \item $0.5$
+    \item $2/3$
+    \item $0.8$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $2/3$\\
+    $(a+k_j)/(a+b+n_j)=20/30$.  Five bad reviews pull it down from 0.8,
+    but not to 0\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In the beta-binomial model, how much does the prior $\mathrm{Beta}(a,b)$ count for?
+    \begin{enumerate}
+    \item Nothing once there is any data
+    \item One review
+    \item As much as $a+b$ extra reviews
+    \item As much as all the data\pause
+    \end{enumerate}
+  \item Answer: 3.\ As much as $a+b$ extra reviews\\
+    The posterior mean is a weighted average of $a/(a+b)$ and
+    $k_j/n_j$ with weights $a+b$ and $n_j$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In the ratings model, what does ``no pooling'' mean?
+    \begin{enumerate}
+    \item Estimating each product from its own reviews alone, $k_j/n_j$
+    \item Assuming all products are the same
+    \item Ignoring the reviews
+    \item Using the hierarchical model\pause
+    \end{enumerate}
+  \item Answer: 1.\\
+    It is noisy when $n_j$ is small.  Complete pooling ignores real
+    differences; the hierarchical model sits in between\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item MAP estimation with a Gaussian prior on the weights is the same as
+    \begin{enumerate}
+    \item maximum likelihood
+    \item the Lasso
+    \item full Bayesian inference
+    \item ridge regression (weight decay)\pause
+    \end{enumerate}
+  \item Answer: 4.\ ridge regression (weight decay)\\
+    $-\log f(\bm{w})\propto\len{\bm{w}}^2$ acts as the regulariser\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which is true of MAP and maximum likelihood estimates?
+    \begin{enumerate}
+    \item They average over the parameters
+    \item They give error bars for free
+    \item They pick a single point, so can over-fit and give no error estimate
+    \item They are fully Bayesian\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    With a uniform prior, MAP is maximum likelihood\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What does empirical Bayes do?
+    \begin{enumerate}
+    \item Puts a prior on every parameter and runs MCMC
+    \item Fits the few hyper-parameters by maximising the evidence, then uses the conditional posteriors
+    \item Sets the prior equal to the data
+    \item Uses maximum likelihood for every parameter\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    Cheap and often good, but it ignores the uncertainty in the
+    hyper-parameters\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Two Gaussian clusters have equal weights ($p=1/2$) and equal variances.  A point lies exactly halfway between the means.  What is its responsibility $\gamma_i$?
+    \begin{enumerate}
+    \item $0$
+    \item $1$
+    \item It depends on the variance
+    \item $1/2$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $1/2$\\
+    The two Gaussian densities are equal there, and so are the prior
+    weights\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Points $X=1,3,5$ have responsibilities $\gamma=1,\,0.5,\,0$ for cluster $A$.  What is the M-step update for $\mu_A$?
+    \begin{enumerate}
+    \item $3$
+    \item $1$
+    \item $2.5$
+    \item $5/3$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $5/3$\\
+    A weighted average: $(1\times1+0.5\times3+0\times5)/(1+0.5+0)=2.5/1.5$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What does EM become with equal, fixed variances and $\sigma\to0$?
+    \begin{enumerate}
+    \item Gradient descent
+    \item $k$-means
+    \item PCA
+    \item Full Bayesian inference\pause
+    \end{enumerate}
+  \item Answer: 2.\ $k$-means\\
+    The responsibilities become 0 or 1: each point is assigned to its
+    nearest centre\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 11}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Why can maximum likelihood for a Gaussian mixture go badly wrong?
+    \begin{enumerate}
+    \item The likelihood is always zero
+    \item EM decreases the likelihood
+    \item A component can sit on one point with $\sigma\to0$, making the likelihood infinite
+    \item The responsibilities do not sum to 1\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    We want a good local maximum.  A prior on $\sigma$ (MAP) prevents the
+    collapse\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

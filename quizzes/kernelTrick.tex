@@ -1,0 +1,206 @@
+%% Self-test quiz for lectures/kernelTrick.tex -- build with ./build kernelTrick
+\input{preamble}
+
+\begin{document}
+
+\quiz{Kernel Trick}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $K_1$ and $K_2$ are valid (positive semi-definite) kernels.  Which of these need \emph{not} be valid?
+    \begin{enumerate}
+    \item $K_1+K_2$
+    \item $K_1\,K_2$
+    \item $K_1-K_2$
+    \item $\e{K_1}$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $K_1-K_2$\\
+    Sums, products and exponentials of kernels are kernels.  $K-2K=-K$
+    is not\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which matrix cannot be a Gram matrix $K_{ij}=K(\bm{x}_i,\bm{x}_j)$ of a valid kernel?
+    \begin{enumerate}
+    \item $\bigl(\begin{smallmatrix}1&0\\0&1\end{smallmatrix}\bigr)$
+    \item $\bigl(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\bigr)$
+    \item $\bigl(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\bigr)$
+    \item $\bigl(\begin{smallmatrix}1&2\\2&1\end{smallmatrix}\bigr)$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $\bigl(\begin{smallmatrix}1&2\\2&1\end{smallmatrix}\bigr)$\\
+    Its eigenvalues are 3 and $-1$: it is not positive semi-definite\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item For $\bm{x}\in\mathbb{R}^2$, how many features does the polynomial kernel $(1+\bm{x}^\tr\bm{y})^2$ have?
+    \begin{enumerate}
+    \item $6$
+    \item $3$
+    \item $4$
+    \item $9$\pause
+    \end{enumerate}
+  \item Answer: 1.\ $6$\\
+    All monomials of degree up to 2: $1$, $x_1$, $x_2$, $x_1^2$, $x_2^2$,
+    $x_1x_2$ (suitably weighted)\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is the 2-spectrum kernel of the strings \texttt{abab} and \texttt{baba}?
+    \begin{enumerate}
+    \item $2$
+    \item $3$
+    \item $4$
+    \item $5$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $4$\\
+    Histograms: \texttt{ab}:2, \texttt{ba}:1 and \texttt{ab}:1,
+    \texttt{ba}:2.  Inner product: $2\times1+1\times2$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item For the RBF kernel $K(\bm{x},\bm{y})=\e{-\gamma\len{\bm{x}-\bm{y}}^2}$, what is $\len{\bm{\phi}(\bm{x})}^2$?
+    \begin{enumerate}
+    \item $\len{\bm{x}}^2$
+    \item $1$, for every $\bm{x}$
+    \item $0$
+    \item Infinite\pause
+    \end{enumerate}
+  \item Answer: 2.\ $1$, for every $\bm{x}$\\
+    $\len{\bm{\phi}(\bm{x})}^2=K(\bm{x},\bm{x})=\e{0}$.  Every point maps
+    onto a sphere\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Writing $K(\bm{x},\bm{y})=\sum_k\lambda^{(k)}\psi^{(k)}(\bm{x})\,\psi^{(k)}(\bm{y})$, the features are $\phi^{(k)}=\sqrt{\lambda^{(k)}}\,\psi^{(k)}$.  What do we need for them to be real?
+    \begin{enumerate}
+    \item $\lambda^{(k)}\le0$
+    \item $\lambda^{(k)}\ge0$ for all $k$
+    \item $\lambda^{(k)}=1$
+    \item The $\psi^{(k)}$ must be orthogonal\pause
+    \end{enumerate}
+  \item Answer: 2.\ $\lambda^{(k)}\ge0$ for all $k$\\
+    That is, $K$ must be positive semi-definite (Mercer's theorem)\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What can happen if an SVM uses a kernel that is not positive semi-definite?
+    \begin{enumerate}
+    \item Nothing: it works just as well
+    \item It runs faster
+    \item The dual objective can be unbounded, with $\bm{\alpha}$ diverging
+    \item It always over-fits\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    Its Hessian need not be negative semi-definite any more, and
+    ``squared distances'' in feature space can be negative\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Kernel ridge regression with $m$ training points computes $\bm{\alpha}=(\mat{K}+\eta\,\mat{I})^{-1}\bm{y}$.  What size is $\mat{K}$?
+    \begin{enumerate}
+    \item $p\times p$
+    \item $m\times m$
+    \item $p'\times p'$
+    \item $m\times p$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $m\times m$\\
+    It is the Gram matrix of the training points, whatever the dimension
+    of the feature space\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Why does the optimal $\bm{w}$ in kernel ridge regression lie in the span of the $\bm{\phi}(\bm{x}_i)$?
+    \begin{enumerate}
+    \item Any other component increases $\len{\bm{w}}^2$ without changing the fit
+    \item Because $\mat{K}$ is invertible
+    \item Because the kernel is symmetric
+    \item It does not: that is an approximation\pause
+    \end{enumerate}
+  \item Answer: 1.\\
+    A component orthogonal to every $\bm{\phi}(\bm{x}_i)$ does not affect
+    any $\bm{w}^\tr\bm{\phi}(\bm{x}_i)$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What are the features of a Fisher kernel?
+    \begin{enumerate}
+    \item Substrings of length $\ell$
+    \item The eigenfunctions of an RBF kernel
+    \item Gradients of the log-likelihood of a generative model
+    \item The raw inputs\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    For example from an HMM trained on the data, bringing in domain
+    knowledge\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

@@ -1,0 +1,224 @@
+%% Self-test quiz for lectures/overfitting.tex -- build with ./build overfitting
+\input{preamble}
+
+\begin{document}
+
+\quiz{Over-fitting}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is over-fitting?
+    \begin{enumerate}
+    \item Fitting the training data well at the cost of poorer generalisation
+    \item Training for too few iterations
+    \item Using too much training data
+    \item Failing to fit the training data\pause
+    \end{enumerate}
+  \item Answer: 1.\\
+    An infinitely flexible machine fits any training set exactly and
+    generalises not at all\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Would a learning machine that could fit \emph{any} function from a few examples be useful?
+    \begin{enumerate}
+    \item Yes, it would always generalise
+    \item No: unseen data could take any value, so it learns spurious rules
+    \item Yes, if it had enough parameters
+    \item Only for classification\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    Machine learning only works because there is structure in the data\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item How does adding training examples help against over-fitting?
+    \begin{enumerate}
+    \item It reduces the noise
+    \item It makes the machine simpler
+    \item It removes the need to tune hyper-parameters
+    \item It makes it harder to find a spurious rule that fits all the data\pause
+    \end{enumerate}
+  \item Answer: 4.\\
+    So bigger data sets allow us to use more complicated machines\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Colours are encoded as blue $=0$, brown $=1$, green $=2$, black $=3$.  What is the problem?
+    \begin{enumerate}
+    \item The numbers are too small
+    \item There are too few colours
+    \item It imposes an ordering (and distances) that the colours do not have
+    \item Nothing\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    A one-hot encoding avoids this.  The encoding should reflect
+    meaningful structure\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Gaussian noise with variance $\sigma^2=1$ and a Gaussian prior $w_i\sim\mathcal{N}(0,s^2)$ with $s^2=0.25$.  What ridge parameter does MAP give?
+    \begin{enumerate}
+    \item $0.25$
+    \item $4$
+    \item $1$
+    \item $16$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $4$\\
+    $\eta=\sigma^2/s^2$.  A narrower prior means stronger regularisation\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which prior gives the lasso penalty $\eta\sum_i|w_i|$?
+    \begin{enumerate}
+    \item A Gaussian prior
+    \item A uniform prior
+    \item A Laplace prior, $f(w_i)\propto\e{-|w_i|/b}$
+    \item No prior: lasso is not MAP\pause
+    \end{enumerate}
+  \item Answer: 3.\ A Laplace prior, $f(w_i)\propto\e{-|w_i|/b}$\\
+    Its sharp peak at zero favours few non-zero weights\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Gradient descent from $\bm{w}=\bm{0}$ with $r\,s_k^2=0.5$.  After 2 steps, what fraction of the least-squares value has component $k$ reached?
+    \begin{enumerate}
+    \item $0.5$
+    \item $0.75$
+    \item $0.25$
+    \item $1$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $0.75$\\
+    $1-(1-r\,s_k^2)^t=1-0.5^2$.  Directions with small $s_k$ grow slowly,
+    so stopping early acts like ridge\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item An SVM trained on $m=400$ points has 20 support vectors.  What bound do we have on its leave-one-out error?
+    \begin{enumerate}
+    \item At most $5\%$
+    \item At most $20\%$
+    \item Exactly $5\%$
+    \item At least $5\%$\pause
+    \end{enumerate}
+  \item Answer: 1.\ At most $5\%$\\
+    Removing a point that is not a support vector leaves the solution
+    unchanged, so it is classified correctly\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Why can an SVM with an enormous (even infinite) feature space avoid over-fitting?
+    \begin{enumerate}
+    \item The kernel reduces the dimension
+    \item It has few parameters
+    \item It uses early stopping
+    \item Its capacity depends on $(R/\gamma)^2$, not on the dimension\pause
+    \end{enumerate}
+  \item Answer: 4.\\
+    A large margin $\gamma$ relative to the radius $R$ of the data means
+    low capacity\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In double descent with least squares, why does the test error spike at $p=m$?
+    \begin{enumerate}
+    \item There are too few parameters
+    \item The smallest singular value is near 0, so the variance explodes
+    \item The training error is large
+    \item Gradient descent diverges\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    At $p=m$ there is exactly one fit through the noisy points; for $p>m$
+    the minimum-norm solution is much better behaved\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 11}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item For $p>m$, which of the infinitely many exact fits does gradient descent from $\bm{w}=\bm{0}$ find?
+    \begin{enumerate}
+    \item A random one
+    \item The one with the most zero weights
+    \item The one with the smallest $\len{\bm{w}}$
+    \item The one with the largest margin\pause
+    \end{enumerate}
+  \item Answer: 3.\ The one with the smallest $\len{\bm{w}}$\\
+    The updates are combinations of the data rows, so $\bm{w}$ never
+    leaves their span: an implicit regulariser\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

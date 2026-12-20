@@ -1,0 +1,208 @@
+%% Self-test quiz for lectures/integration.tex -- build with ./build integration
+\input{preamble}
+
+\begin{document}
+
+\quiz{Integral Calculus}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is $\int_0^2 x^3\,\dd x$?
+    \begin{enumerate}
+    \item $8$
+    \item $4$
+    \item $2$
+    \item $16$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $4$\\
+    The anti-derivative is $x^4/4$, so the answer is $16/4-0$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is $\dfrac{\dd}{\dd x}\displaystyle\int_0^x \e{-t^2}\,\dd t$?
+    \begin{enumerate}
+    \item $\e{-x^2}$
+    \item $-2\,x\,\e{-x^2}$
+    \item $\e{-x^2}-1$
+    \item It has no closed form\pause
+    \end{enumerate}
+  \item Answer: 1.\ $\e{-x^2}$\\
+    The fundamental theorem of calculus: differentiating the integral
+    up to $x$ gives back the integrand, even when the integral itself
+    has no closed form\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is $\int_0^\infty x^4\,\e{-x}\,\dd x$?
+    \begin{enumerate}
+    \item $4$
+    \item $120$
+    \item $24$
+    \item $1$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $24$\\
+    Integrating by parts gives $\Pi(z)=z\,\Pi(z-1)$ with $\Pi(0)=1$, so
+    $\Pi(4)=4!$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item The gamma function is $\Gamma(z)=\int_0^\infty x^{z-1}\e{-x}\,\dd x$.  What is $\Gamma(4)$?
+    \begin{enumerate}
+    \item $24$
+    \item $4$
+    \item $3$
+    \item $6$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $6$\\
+    $\Gamma(z)=\Pi(z-1)$, so $\Gamma(4)=3!$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Using $u=1+x^3$, what is $\int_0^1 3\,x^2\,(1+x^3)^2\,\dd x$?
+    \begin{enumerate}
+    \item $8/3$
+    \item $7/3$
+    \item $3$
+    \item $1/3$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $7/3$\\
+    $\dd u=3\,x^2\,\dd x$ and the limits become $1$ and $2$:
+    $\int_1^2u^2\,\dd u=(8-1)/3$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Given $\int_{-\infty}^\infty\e{-z^2/2}\,\dd z=\sqrt{2\pi}$, what is $\int_{-\infty}^\infty\e{-(x-3)^2/8}\,\dd x$?
+    \begin{enumerate}
+    \item $\sqrt{2\pi}$
+    \item $4\sqrt{2\pi}$
+    \item $\sqrt{2\pi}/2$
+    \item $2\sqrt{2\pi}$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $2\sqrt{2\pi}$\\
+    Here $\sigma=2$.  With $z=(x-3)/2$, $\dd x=2\,\dd z$; the shift by 3
+    changes nothing\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $Z(\ell)=\av{\e{\ell X}}$ is the moment generating function.  How do you get $\av{X^2}$?
+    \begin{enumerate}
+    \item $Z(2)$
+    \item $Z'(0)$
+    \item $Z''(0)$
+    \item $\log Z(0)$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $Z''(0)$\\
+    Differentiating $n$ times under the integral brings down $x^n$; then
+    set $\ell=0$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item For a normal random variable, $\log Z(\ell)=2\,\ell+4.5\,\ell^2$.  What are its mean and variance?
+    \begin{enumerate}
+    \item Mean 2, variance 9
+    \item Mean 2, variance 4.5
+    \item Mean 4, variance 9
+    \item Mean 2, variance 3\pause
+    \end{enumerate}
+  \item Answer: 1.\ Mean 2, variance 9\\
+    The cumulant generating function is
+    $\kappa_1\ell+\tfrac{1}{2}\kappa_2\ell^2+\cdots$, so $\kappa_2=2\times4.5$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Changing from $(x,y)$ to polar coordinates $(r,\theta)$, what does $\dd x\,\dd y$ become?
+    \begin{enumerate}
+    \item $\dd r\,\dd\theta$
+    \item $r\,\dd r\,\dd\theta$
+    \item $r^2\,\dd r\,\dd\theta$
+    \item $\dd r\,\dd\theta/r$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $r\,\dd r\,\dd\theta$\\
+    $|\det(\mat{J})|=r$: a small patch at radius $r$ is stretched by a
+    factor $r$ in the $\theta$ direction\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\bm{x}\in\mathbb{R}^{101}$ is drawn from $\mathcal{N}(\bm{0},\mat{I})$.  Where is the density of $r=\len{\bm{x}}$ largest?
+    \begin{enumerate}
+    \item $r=0$
+    \item $r=1$
+    \item $r=101$
+    \item $r=10$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $r=10$\\
+    $f_R(r)\propto r^{n-1}\e{-r^2/2}$ peaks at $\sqrt{n-1}$.  The density of
+    $\bm{x}$ is largest at $\bm{0}$, but there is far more room further
+    out\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

@@ -1,0 +1,222 @@
+%% Self-test quiz for lectures/probability.tex -- build with ./build probability
+\input{preamble}
+
+\begin{document}
+
+\quiz{Probability}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A fair die is rolled.  What is the probability that the result is even \emph{or} at least 5?
+    \begin{enumerate}
+    \item $5/6$
+    \item $2/3$
+    \item $1/2$
+    \item $1/6$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $2/3$\\
+    The event is $\{2,4,5,6\}$.  Adding $1/2+1/3$ counts the 6 twice:
+    only exclusive events add\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $X$ is uniform on $[0,1]$ and $Y=2X$.  What is the density of $Y$?
+    \begin{enumerate}
+    \item $2$ on $[0,2]$
+    \item $1$ on $[0,2]$
+    \item $1/2$ on $[0,1]$
+    \item $1/2$ on $[0,2]$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $1/2$ on $[0,2]$\\
+    $f_X(x)=f_Y(y)\,|\dd y/\dd x|$, so $f_Y=1/2$.  Stretching the range
+    lowers the density, so it still integrates to 1\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $X$ has CDF $F_X(x)=x^2$ for $x\in[0,1]$.  What is its density?
+    \begin{enumerate}
+    \item $2\,x$
+    \item $x^2$
+    \item $x^3/3$
+    \item $1$\pause
+    \end{enumerate}
+  \item Answer: 1.\ $2\,x$\\
+    $f_X(x)=\dd F_X(x)/\dd x$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\Prob{X=1,Y=0}=0.1$ and $\Prob{X=1,Y=1}=0.3$, and $Y$ is 0 or 1.  What is $\Prob{X=1}$?
+    \begin{enumerate}
+    \item $0.3$
+    \item $0.03$
+    \item $0.4$
+    \item It cannot be found\pause
+    \end{enumerate}
+  \item Answer: 3.\ $0.4$\\
+    Marginalise: sum the joint probability over the values of $Y$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\Prob{X=1,Y=1}=0.3$ and $\Prob{Y=1}=0.5$.  What is $\Prob{X=1\mid Y=1}$?
+    \begin{enumerate}
+    \item $0.15$
+    \item $0.3$
+    \item $0.8$
+    \item $0.6$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $0.6$\\
+    $\Prob{X\mid Y=y}=\Prob{X,Y=y}/\Prob{Y=y}=0.3/0.5$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\Prob{\text{pass}\mid\text{study}}=0.9$, $\Prob{\text{pass}\mid\neg\text{study}}=0.2$, $\Prob{\text{study}}=0.8$.  What is $\Prob{\text{pass}}$?
+    \begin{enumerate}
+    \item $0.9$
+    \item $0.76$
+    \item $0.72$
+    \item $1.1$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $0.76$\\
+    $0.9\times0.8+0.2\times0.2=0.72+0.04$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which of these always equals 1?
+    \begin{enumerate}
+    \item $\sum_x\Prob{X=x\mid Y=y}$
+    \item $\sum_y\Prob{X=x\mid Y=y}$
+    \item $\sum_x\Prob{X=x,Y=y}$
+    \item $\sum_y\Prob{X=x,Y=y}$\pause
+    \end{enumerate}
+  \item Answer: 1.\ $\sum_x\Prob{X=x\mid Y=y}$\\
+    A conditional probability is a distribution over $X$, not over $Y$.
+    The last two give $\Prob{Y=y}$ and $\Prob{X=x}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item When is $\av{X\,Y}=\av{X}\,\av{Y}$?
+    \begin{enumerate}
+    \item Always: expectations are linear
+    \item Never
+    \item When $X$ and $Y$ are independent (or, more generally, uncorrelated)
+    \item Only when $X=Y$\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    Linearity covers sums, $\av{a\,X+b\,Y}$, not products\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is $\av{\pred{X>2}}$?
+    \begin{enumerate}
+    \item $\av{X}-2$
+    \item $0$ or $1$
+    \item $2$
+    \item $\Prob{X>2}$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $\Prob{X>2}$\\
+    The indicator is 1 when $X>2$ and 0 otherwise, so its average is the
+    probability\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Ice-cream sales and drownings are statistically dependent.  What follows?
+    \begin{enumerate}
+    \item Ice-cream causes drowning
+    \item Drowning causes ice-cream sales
+    \item Nothing about causation: both may depend on a shared cause (hot weather)
+    \item They must be independent after all\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    Probabilistic dependence is a mathematical property, not a causal
+    one\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 11}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\Prob{K(d)\mid K(d-1),\ldots,K(1)}=\Prob{K(d)\mid K(d-1)}$.  What does this say?
+    \begin{enumerate}
+    \item $K(d)$ is independent of $K(d-1)$
+    \item Given $K(d-1)$, $K(d)$ is independent of the earlier days
+    \item $K(d)$ is independent of everything
+    \item $K(d)=K(d-1)$\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    This is conditional independence: today depends only on yesterday\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

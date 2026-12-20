@@ -1,0 +1,207 @@
+%% Self-test quiz for lectures/constrainedOpt.tex -- build with ./build constrainedOpt
+\input{preamble}
+
+\begin{document}
+
+\quiz{Constrained Optimisation}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item At the minimum of $f(\bm{x})$ subject to $g(\bm{x})=0$, how are the gradients related?
+    \begin{enumerate}
+    \item $\grad f(\bm{x})=\bm{0}$
+    \item $\grad f(\bm{x})$ is parallel to $\grad g(\bm{x})$
+    \item $\grad f(\bm{x})$ is perpendicular to $\grad g(\bm{x})$
+    \item $\grad g(\bm{x})=\bm{0}$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $\grad f(\bm{x})$ is parallel to $\grad g(\bm{x})$\\
+    $\grad f=\alpha\,\grad g$: otherwise we could lower $f$ by moving
+    along the constraint\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Minimise $f=x+y$ subject to $x^2+y^2=2$.  Where is the minimum?
+    \begin{enumerate}
+    \item $(1,1)$
+    \item $(0,0)$
+    \item $(-1,-1)$
+    \item $(\sqrt{2},0)$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $(-1,-1)$\\
+    $(1,1)^\tr=\alpha\,(2x,2y)^\tr$ forces $x=y$, so $(1,1)$ or
+    $(-1,-1)$.  The first is the maximum\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item With $\mathcal{L}(\bm{x},\alpha)=f(\bm{x})-\alpha\,g(\bm{x})$, what does $\partial\mathcal{L}/\partial\alpha=0$ give?
+    \begin{enumerate}
+    \item The constraint $g(\bm{x})=0$
+    \item $\alpha=0$
+    \item $f(\bm{x})=0$
+    \item The value of $\alpha$\pause
+    \end{enumerate}
+  \item Answer: 1.\ The constraint $g(\bm{x})=0$\\
+    $\partial\mathcal{L}/\partial\alpha=-g(\bm{x})$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item For $g(\bm{x})\ge0$ the KKT conditions include $\alpha\ge0$ and $\alpha\,g(\bm{x})=0$.  What does $\alpha\,g(\bm{x})=0$ say?
+    \begin{enumerate}
+    \item $\alpha$ and $g$ are both zero
+    \item The constraint is ignored
+    \item Either the constraint plays no part ($\alpha=0$), or the solution is on the boundary ($g=0$)
+    \item The solution is always on the boundary\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    Only two things can happen: the unconstrained minimum is inside the
+    region, or it is not and we end up on the edge\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Minimise $(x+2)^2$ subject to $x\ge0$.  What are $x^*$ and $\alpha$?
+    \begin{enumerate}
+    \item $x^*=-2$, $\alpha=0$
+    \item $x^*=0$, $\alpha=0$
+    \item $x^*=-2$, $\alpha=4$
+    \item $x^*=0$, $\alpha=4$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $x^*=0$, $\alpha=4$\\
+    The unconstrained minimum $x=-2$ is not allowed, so $x^*=0$ and
+    $2(x^*+2)-\alpha=0$ gives $\alpha=4>0$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item We minimise over 5 variables with 3 equality constraints.  How many unknowns does $\grad\mathcal{L}=\bm{0}$ have?
+    \begin{enumerate}
+    \item 5
+    \item 8
+    \item 3
+    \item 15\pause
+    \end{enumerate}
+  \item Answer: 2.\ 8\\
+    One Lagrange multiplier per constraint, solved together with the 5
+    original variables\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A linear programme has $n$ variables and $k$ constraints.  How many variables does its dual have?
+    \begin{enumerate}
+    \item $n$
+    \item $n+k$
+    \item $k$
+    \item $n\,k$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $k$\\
+    One per constraint.  Sometimes one form is far easier to solve than
+    the other\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In the diet problem (potatoes and rice), what are the dual variables $A$ and $C$?
+    \begin{enumerate}
+    \item Kilograms of potatoes and rice
+    \item The daily requirements
+    \item The total cost
+    \item Prices for vitamins A and C\pause
+    \end{enumerate}
+  \item Answer: 4.\ Prices for vitamins A and C\\
+    A vitamin seller maximises income, but cannot charge more than the
+    vitamins would cost in potatoes or rice\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In quadratic programming we minimise the Lagrangian over $\bm{x}$.  What is left?
+    \begin{enumerate}
+    \item Another quadratic programme, in $\bm{\alpha}$
+    \item A linear programme
+    \item An unconstrained problem in $\bm{x}$
+    \item Nothing: the problem is solved\pause
+    \end{enumerate}
+  \item Answer: 1.\ Another quadratic programme, in $\bm{\alpha}$\\
+    $\bm{x}^*=\tfrac{1}{2}\mat{Q}^{-1}\mat{M}^\tr\bm{\alpha}$; substituting
+    it gives a quadratic in $\bm{\alpha}$ (with $\alpha_i\ge0$ for inequalities)\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Why bother turning a problem into its dual?
+    \begin{enumerate}
+    \item The dual always has a unique solution
+    \item The dual may be much smaller or easier to solve
+    \item The dual removes all the constraints
+    \item The dual gives a different, better answer\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    Its size depends on the number of constraints rather than the
+    number of variables (e.g.\ SVMs)\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

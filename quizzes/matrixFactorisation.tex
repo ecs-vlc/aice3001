@@ -1,0 +1,203 @@
+%% Self-test quiz for lectures/matrixFactorisation.tex -- build with ./build matrixFactorisation
+\input{preamble}
+
+\begin{document}
+
+\quiz{Matrix Factorisation}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A user's mean rating is 4, an item's mean rating is 3 and the overall mean is 3.5.  What does $\bar{R}_u+\bar{R}_i-\bar{R}$ predict?
+    \begin{enumerate}
+    \item $3$
+    \item $4$
+    \item $3.5$
+    \item $7$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $3.5$\\
+    $4+3-3.5$.  It gets the averages right but ignores which users are
+    alike\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\mat{X}$ has singular values $5$, $3$ and $1$.  What is $\len{\mat{X}-\mat{X}_1}_F^2$ for the best rank-1 approximation $\mat{X}_1$?
+    \begin{enumerate}
+    \item $1$
+    \item $4$
+    \item $9$
+    \item $10$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $10$\\
+    Eckart--Young: the sum of the squares of the discarded singular
+    values, $9+1$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\mat{X}$ is $1000\times500$ and we approximate it by $\mat{A}\,\mat{B}$ with $K=10$.  How many parameters do $\mat{A}$ and $\mat{B}$ have?
+    \begin{enumerate}
+    \item $15\,000$
+    \item $500\,000$
+    \item $5\,000$
+    \item $10\,000$\pause
+    \end{enumerate}
+  \item Answer: 1.\ $15\,000$\\
+    $(m+n)\,K=1500\times10$, against $m\,n=500\,000$ entries\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item LoRA fine-tunes a $1024\times1024$ weight matrix with rank $K=4$.  How many parameters does it train?
+    \begin{enumerate}
+    \item $4$
+    \item $4096$
+    \item $8192$
+    \item $1\,048\,576$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $8192$\\
+    $(1024+1024)\times4$, under 1\% of the full matrix\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Why are the factors $\mat{A}$ and $\mat{B}$ never unique?
+    \begin{enumerate}
+    \item $\mat{A}\,\mat{B}=(\mat{A}\,\mat{G})(\mat{G}^{-1}\mat{B})$ for any invertible $\mat{G}$
+    \item Because the data are noisy
+    \item Because $K$ is unknown
+    \item They are unique once the data are complete\pause
+    \end{enumerate}
+  \item Answer: 1.\ $\mat{A}\,\mat{B}=(\mat{A}\,\mat{G})(\mat{G}^{-1}\mat{B})$ for any invertible $\mat{G}$\\
+    This is a continuous symmetry, as in linear networks\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In alternating least squares, what is each step (solving for $\mat{A}$ with $\mat{B}$ fixed)?
+    \begin{enumerate}
+    \item A non-convex problem
+    \item Ridge regression for each row of $\mat{A}$
+    \item Gradient descent with momentum
+    \item An SVD\pause
+    \end{enumerate}
+  \item Answer: 2.\ Ridge regression for each row of $\mat{A}$\\
+    Features $\bm{b}_j$, targets $X_{ij}$, strength $\eta=\sigma^2/\sigma_A^2$.
+    Each step is convex though the whole problem is not\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item The ridge strength in ALS is $\eta=\sigma^2/\sigma_A^2$.  What happens as the prior variance $\sigma_A^2$ grows?
+    \begin{enumerate}
+    \item The regularisation gets stronger
+    \item The regularisation gets weaker
+    \item Nothing
+    \item The rank $K$ increases\pause
+    \end{enumerate}
+  \item Answer: 2.\ The regularisation gets weaker\\
+    A broad prior says little about $\mat{A}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Completing a matrix by iterating the SVD, which entries are replaced by the low-rank values?
+    \begin{enumerate}
+    \item All of them
+    \item The observed entries only
+    \item The missing entries only
+    \item None: the low-rank matrix is the answer\pause
+    \end{enumerate}
+  \item Answer: 3.\ The missing entries only\\
+    $\mat{X}(t+1)=\mat{W}\odot\mat{X}+\overline{\mat{W}}\odot\mat{L}(t)$ keeps the
+    observed data\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item User $i$ has embedding $\bm{a}_i=(1,2)^\tr$ and item $j$ has $\bm{b}_j=(3,-1)^\tr$.  What rating is predicted?
+    \begin{enumerate}
+    \item $5$
+    \item $3$
+    \item $-2$
+    \item $1$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $1$\\
+    $\bm{a}_i^\tr\bm{b}_j=3-2$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item At the same rank $K$, how does non-negative matrix factorisation compare with the truncated SVD?
+    \begin{enumerate}
+    \item It always fits better
+    \item It cannot fit better, but its factors are often easier to interpret
+    \item It gives the same factors
+    \item It is convex, so unique\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    The truncated SVD is the best rank-$K$ fit.  NMF is not convex and
+    depends on its starting point\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

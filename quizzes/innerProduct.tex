@@ -1,0 +1,205 @@
+%% Self-test quiz for lectures/innerProduct.tex -- build with ./build innerProduct
+\input{preamble}
+
+\begin{document}
+
+\quiz{Inner Product Spaces}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item With $\inner{\mat{A}}{\mat{B}}=\mathrm{Tr}\,\mat{A}^\tr\mat{B}$, what is $\inner{\mat{A}}{\mat{B}}$ for $\mat{A}=\bigl(\begin{smallmatrix}1&2\\0&1\end{smallmatrix}\bigr)$, $\mat{B}=\bigl(\begin{smallmatrix}3&0\\1&2\end{smallmatrix}\bigr)$?
+    \begin{enumerate}
+    \item $6$
+    \item $7$
+    \item $5$
+    \item $3$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $5$\\
+    It is $\sum_{ij}A_{ij}B_{ij}=1\times3+2\times0+0\times1+1\times2$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\len{\bm{x}}=3$ and $\len{\bm{y}}=2$.  What is the largest possible value of $|\inner{\bm{x}}{\bm{y}}|$?
+    \begin{enumerate}
+    \item $5$
+    \item $6$
+    \item $36$
+    \item There is no limit\pause
+    \end{enumerate}
+  \item Answer: 2.\ $6$\\
+    Cauchy--Schwarz: $|\inner{\bm{x}}{\bm{y}}|\le\len{\bm{x}}\,\len{\bm{y}}$,
+    with equality when $\bm{y}$ is a multiple of $\bm{x}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which pair of vectors is orthogonal?
+    \begin{enumerate}
+    \item $(1,1)^\tr$ and $(1,2)^\tr$
+    \item $(2,1)^\tr$ and $(1,2)^\tr$
+    \item $(1,0)^\tr$ and $(1,1)^\tr$
+    \item $(1,2)^\tr$ and $(2,-1)^\tr$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $(1,2)^\tr$ and $(2,-1)^\tr$\\
+    $1\times2+2\times(-1)=0$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item With $\inner{f}{g}=\int_0^{2\pi}f(x)\,g(x)\,\dd x$, what is $\inner{\sin}{\cos}$?
+    \begin{enumerate}
+    \item $0$
+    \item $1$
+    \item $\pi$
+    \item $2\pi$\pause
+    \end{enumerate}
+  \item Answer: 1.\ $0$\\
+    $\sin(x)\cos(x)=\tfrac{1}{2}\sin(2x)$ integrates to zero over a whole
+    period: $\sin$ and $\cos$ are orthogonal functions\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is the projection of $\bm{a}=(3,4)^\tr$ onto $\bm{b}=(2,0)^\tr$?
+    \begin{enumerate}
+    \item $(6,0)^\tr$
+    \item $(3,0)^\tr$
+    \item $(0,4)^\tr$
+    \item $(3,4)^\tr$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $(3,0)^\tr$\\
+    $\frac{\inner{\bm{a}}{\bm{b}}}{\inner{\bm{b}}{\bm{b}}}\bm{b}=\frac{6}{4}(2,0)^\tr$.
+    The length of $\bm{b}$ does not matter, only its direction\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What happens if you project $\mathrm{proj}_{\bm{b}}(\bm{a})$ onto $\bm{b}$ again?
+    \begin{enumerate}
+    \item It doubles in length
+    \item It becomes $\bm{0}$
+    \item Nothing: it stays the same
+    \item It becomes $\bm{b}$\pause
+    \end{enumerate}
+  \item Answer: 3.\ Nothing: it stays the same\\
+    It already lies along $\bm{b}$.  Applying a projection twice is the
+    same as applying it once\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Gram--Schmidt with $\bm{a}_1=(1,1)^\tr$, $\bm{a}_2=(1,0)^\tr$.  What is $\bm{u}_2=\bm{a}_2-\mathrm{proj}_{\bm{u}_1}(\bm{a}_2)$?
+    \begin{enumerate}
+    \item $(1,0)^\tr$
+    \item $(0,1)^\tr$
+    \item $(1/2,1/2)^\tr$
+    \item $(1/2,-1/2)^\tr$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $(1/2,-1/2)^\tr$\\
+    $\bm{u}_1=\bm{a}_1$ and $\mathrm{proj}_{\bm{u}_1}(\bm{a}_2)=\tfrac{1}{2}(1,1)^\tr$.
+    Check: $\bm{u}_2^\tr\bm{u}_1=0$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Why do numerical packages not use Gram--Schmidt to orthogonalise vectors in $\mathbb{R}^n$?
+    \begin{enumerate}
+    \item It only works for functions
+    \item It accumulates rounding errors
+    \item It needs the vectors to be orthogonal already
+    \item It gives a different basis every time\pause
+    \end{enumerate}
+  \item Answer: 2.\ It accumulates rounding errors\\
+    They use Householder transformations, which are numerically stable\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which operator on functions is linear?
+    \begin{enumerate}
+    \item $\mathcal{T}[f](x)=f(x)+1$
+    \item $\mathcal{T}[f](x)=f(x)^2$
+    \item $\mathcal{T}[f](x)=\int K(x,y)\,f(y)\,\dd y$
+    \item $\mathcal{T}[f](x)=|f(x)|$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $\mathcal{T}[f](x)=\int K(x,y)\,f(y)\,\dd y$\\
+    Integrating against a kernel is the function version of
+    multiplying by a matrix\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item With $\inner{\mat{A}}{\mat{B}}=\mathrm{Tr}\,\mat{A}^\tr\mat{B}$, which norm is $\sqrt{\inner{\mat{A}}{\mat{A}}}$?
+    \begin{enumerate}
+    \item The Frobenius norm
+    \item The spectral norm
+    \item The largest absolute element
+    \item The 1-norm\pause
+    \end{enumerate}
+  \item Answer: 1.\ The Frobenius norm\\
+    $\inner{\mat{A}}{\mat{A}}=\sum_{ij}A_{ij}^2$.  Every inner product gives a
+    norm this way\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

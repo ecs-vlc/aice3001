@@ -1,0 +1,205 @@
+%% Self-test quiz for lectures/bayes.tex -- build with ./build bayes
+\input{preamble}
+
+\begin{document}
+
+\quiz{Bayesian Inference}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item 1\% of people have a disease.  A test detects 99\% of cases but also gives a positive result for 5\% of healthy people.  You test positive.  About how likely is it that you have the disease?
+    \begin{enumerate}
+    \item $99\%$
+    \item $95\%$
+    \item About $17\%$
+    \item $1\%$\pause
+    \end{enumerate}
+  \item Answer: 3.\ About $17\%$\\
+    True positives $0.99\times0.01=0.0099$; false positives
+    $0.05\times0.99=0.0495$; so $0.0099/0.0594$.  Most positives come from
+    the many healthy people\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Besides normalising the posterior, what is the evidence $\Prob{\data\mid M}$ used for?
+    \begin{enumerate}
+    \item Choosing between models (and hyper-parameters)
+    \item Choosing the prior
+    \item Computing the likelihood
+    \item Nothing else\pause
+    \end{enumerate}
+  \item Answer: 1.\\
+    The model that makes the observed data most probable is preferred\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Starting from a uniform prior $\mathrm{Beta}(p\mid1,1)$, a coin gives 7 heads and 3 tails.  What is the posterior?
+    \begin{enumerate}
+    \item $\mathrm{Beta}(p\mid7,3)$
+    \item $\mathrm{Beta}(p\mid8,4)$
+    \item $\mathrm{Beta}(p\mid4,8)$
+    \item $\mathrm{Beta}(p\mid8,3)$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $\mathrm{Beta}(p\mid8,4)$\\
+    $\mathrm{Beta}(p\mid a_0+s,\,b_0+n-s)$ with $s=7$ heads and $n-s=3$ tails\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Following on: what is the posterior mean of $p$?
+    \begin{enumerate}
+    \item $0.7$
+    \item $0.5$
+    \item $0.75$
+    \item $2/3$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $2/3$\\
+    $a/(a+b)=8/12$.  The prior pulls the estimate a little towards
+    $1/2$ compared with $7/10$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What does it mean for a prior to be \emph{conjugate} to a likelihood?
+    \begin{enumerate}
+    \item The prior is uniform
+    \item The prior and likelihood are equal
+    \item The posterior is in the same family as the prior
+    \item The evidence is 1\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    Beta prior with Bernoulli likelihood gives a Beta posterior; Gamma
+    with Poisson gives Gamma\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item You update the posterior one coin toss at a time, using each posterior as the next prior.  Compared with using all the data at once you get
+    \begin{enumerate}
+    \item the same posterior
+    \item a broader posterior
+    \item a narrower posterior
+    \item a posterior that depends on the order\pause
+    \end{enumerate}
+  \item Answer: 1.\ the same posterior\\
+    The tosses are independent given $p$, so the likelihood factorises\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item With prior $\mathrm{Gamma}(\mu\mid0,0)$ we see Poisson counts 4, 6 and 5.  What is the posterior?
+    \begin{enumerate}
+    \item $\mathrm{Gamma}(\mu\mid15,1)$
+    \item $\mathrm{Gamma}(\mu\mid3,15)$
+    \item $\mathrm{Gamma}(\mu\mid5,3)$
+    \item $\mathrm{Gamma}(\mu\mid15,3)$, with mean 5\pause
+    \end{enumerate}
+  \item Answer: 4.\ $\mathrm{Gamma}(\mu\mid15,3)$, with mean 5\\
+    Each count $N_i$ adds $N_i$ to $a$ and 1 to $b$; the mean is
+    $a/b=15/3$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item After 30 tosses the posterior standard deviation of $p$ is about $0.08$.  Roughly what will it be after 120 tosses?
+    \begin{enumerate}
+    \item $0.02$
+    \item $0.04$
+    \item $0.08$
+    \item $0.16$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $0.04$\\
+    It shrinks like $1/\sqrt{n}$: four times the data halves the
+    uncertainty\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item We have no idea on what scale to measure a rate $\mu>0$.  Which prior expresses this?
+    \begin{enumerate}
+    \item $p(\mu)\propto1$
+    \item $p(\mu)\propto1/\mu$
+    \item $p(\mu)\propto\mu$
+    \item $p(\mu)\propto\e{-\mu}$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $p(\mu)\propto1/\mu$\\
+    Only $1/\mu$ is unchanged by rescaling $\mu\rightarrow c\,\mu$.  It
+    is $\mathrm{Gamma}(\mu\mid0,0)$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item By Benford's law, about how often is the first significant digit of a ``natural'' number a 1?
+    \begin{enumerate}
+    \item $10\%$
+    \item $11\%$
+    \item $50\%$
+    \item $30\%$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $30\%$\\
+    $\log_{10}(2)\approx0.30$, from the scale-free density $p(x)\propto1/x$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

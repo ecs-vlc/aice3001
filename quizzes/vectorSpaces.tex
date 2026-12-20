@@ -1,0 +1,205 @@
+%% Self-test quiz for lectures/vectorSpaces.tex -- build with ./build vectorSpaces
+\input{preamble}
+
+\begin{document}
+
+\quiz{Vector Spaces}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which of these is \emph{not} a vector space (with the usual addition and scaling)?
+    \begin{enumerate}
+    \item Polynomials of degree at most 3
+    \item $2\times2$ real matrices
+    \item Vectors $\bm{x}\in\mathbb{R}^n$ with $\len{\bm{x}}\le1$
+    \item Real functions on $[0,1]$\pause
+    \end{enumerate}
+  \item Answer: 3.\ Vectors $\bm{x}\in\mathbb{R}^n$ with $\len{\bm{x}}\le1$\\
+    It is not closed: if $\len{\bm{x}}=1$ then $2\,\bm{x}$ falls outside
+    the set\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which of these cannot be the scalars (the field) of a vector space?
+    \begin{enumerate}
+    \item The rational numbers
+    \item The integers
+    \item The real numbers
+    \item The complex numbers\pause
+    \end{enumerate}
+  \item Answer: 2.\ The integers\\
+    A field needs multiplicative inverses, and $2$ has no integer
+    inverse\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item On $\mathbb{R}$, $d(x,y)=(x-y)^2$.  Which property of a metric does it fail?
+    \begin{enumerate}
+    \item Non-negativity
+    \item Symmetry
+    \item $d(x,y)=0$ only when $x=y$
+    \item The triangular inequality\pause
+    \end{enumerate}
+  \item Answer: 4.\ The triangular inequality\\
+    $d(0,2)=4$, but $d(0,1)+d(1,2)=1+1=2$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item For $\bm{v}=(3,-4)^\tr$, what are $\len{\bm{v}}_1$, $\len{\bm{v}}_2$ and $\len{\bm{v}}_\infty$?
+    \begin{enumerate}
+    \item $-1$, $5$, $4$
+    \item $7$, $5$, $4$
+    \item $7$, $5$, $3$
+    \item $7$, $25$, $4$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $7$, $5$, $4$\\
+    $|3|+|-4|=7$, $\sqrt{9+16}=5$ and $\max(3,4)=4$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item The ``0-norm'' $\len{\bm{v}}_0$ counts the non-zero components.  Why is it not a norm?
+    \begin{enumerate}
+    \item It can be negative
+    \item It fails the triangular inequality
+    \item It is zero for some non-zero vectors
+    \item $\len{a\,\bm{v}}_0\ne|a|\,\len{\bm{v}}_0$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $\len{a\,\bm{v}}_0\ne|a|\,\len{\bm{v}}_0$\\
+    $\len{2\,\bm{v}}_0=\len{\bm{v}}_0$, since scaling does not change
+    which components are non-zero\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item We minimise $\mathrm{loss}(\bm{w})+\eta\,\len{\bm{w}}$.  Which norm tolerates a few large weights provided the rest are tiny?
+    \begin{enumerate}
+    \item $\len{\bm{w}}_1$
+    \item $\len{\bm{w}}_2$
+    \item $\len{\bm{w}}_\infty$
+    \item They all behave the same\pause
+    \end{enumerate}
+  \item Answer: 1.\ $\len{\bm{w}}_1$\\
+    The 2-norm prefers the weight spread out; the $\infty$-norm only
+    controls the largest component\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which function $f:\mathbb{R}\rightarrow\mathbb{R}$ is \emph{not} Lipschitz?
+    \begin{enumerate}
+    \item $\sin(x)$
+    \item $3\,x+1$
+    \item $x^2$
+    \item $|x|$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $x^2$\\
+    The slope of $x^2$ grows without bound, so no single $K$ works for
+    all $x$ and $y$.  $|x|$ has a kink but is 1-Lipschitz\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A network has three linear layers with spectral norms $2$, $0.5$ and $3$, separated by ReLUs.  What bound do we get on its Lipschitz constant?
+    \begin{enumerate}
+    \item $5.5$
+    \item $2$
+    \item $1$
+    \item $3$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $3$\\
+    Constants multiply under composition, $2\times0.5\times3=3$, and a
+    ReLU has $K=1$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $f(x)=x/2+1$ is contractive ($K=1/2$).  Starting anywhere, where does $x, f(x), f(f(x)),\ldots$ go?
+    \begin{enumerate}
+    \item $0$
+    \item $1$
+    \item $2$
+    \item It depends on the starting point\pause
+    \end{enumerate}
+  \item Answer: 3.\ $2$\\
+    The Banach fixed-point theorem gives a unique fixed point, here
+    $x=x/2+1$, so $x=2$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is the Frobenius norm of $\bigl(\begin{smallmatrix}1&2\\2&-4\end{smallmatrix}\bigr)$?
+    \begin{enumerate}
+    \item $25$
+    \item $5$
+    \item $3$
+    \item $1$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $5$\\
+    $\sqrt{1+4+4+16}=\sqrt{25}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

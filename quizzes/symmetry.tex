@@ -1,0 +1,242 @@
+%% Self-test quiz for lectures/symmetry.tex -- build with ./build symmetry
+\input{preamble}
+
+\begin{document}
+
+\quiz{Symmetry}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is the \emph{inductive bias} of a learning machine?
+    \begin{enumerate}
+    \item Its error on the training set
+    \item The assumptions built into how it splits up the input space
+    \item Its bias in the bias-variance decomposition
+    \item Its learning rate\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    E.g.\ perceptrons split with a hyperplane; different inductive
+    biases suit different problems\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A CNN's feature maps shift when the input image shifts.  What property is this?
+    \begin{enumerate}
+    \item Invariance
+    \item Equivariance
+    \item Linearity
+    \item Convexity\pause
+    \end{enumerate}
+  \item Answer: 2.\ Equivariance\\
+    $f(g\cdot\bm{x})=g\cdot f(\bm{x})$ (up to edge effects).  Invariance
+    would mean the output does not change at all\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which of these is \emph{not} a group?
+    \begin{enumerate}
+    \item The integers under addition
+    \item The positive reals under multiplication
+    \item $SO(2)$ under matrix multiplication
+    \item The integers under multiplication\pause
+    \end{enumerate}
+  \item Answer: 4.\ The integers under multiplication\\
+    2 has no inverse: $1/2$ is not an integer\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In the four group of a rectangle, $v$ and $h$ are reflections and $r$ is rotation by $180^\circ$.  What is $v\cdot h$?
+    \begin{enumerate}
+    \item $e$
+    \item $v$
+    \item $r$
+    \item $h$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $r$\\
+    Reflecting in both axes is a half turn\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item How many elements has the symmetric group $S_4$?
+    \begin{enumerate}
+    \item $4$
+    \item $16$
+    \item $256$
+    \item $24$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $24$\\
+    $4!$: the number of ways of ordering 4 objects\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item The matrix $\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$ is orthogonal.  Is it in $SO(2)$?
+    \begin{enumerate}
+    \item No: its determinant is $-1$, so it is a reflection
+    \item Yes: it is orthogonal
+    \item Yes: it is a rotation by $90^\circ$
+    \item No: it is not invertible\pause
+    \end{enumerate}
+  \item Answer: 1.\\
+    It swaps $x$ and $y$, a reflection in the line $y=x$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\bar{f}(\bm{x})$ averages $f(g\cdot\bm{x})$ over the four rotations of an image by multiples of $90^\circ$.  What is $\bar{f}$?
+    \begin{enumerate}
+    \item Equal to $f$
+    \item Invariant to rotations by multiples of $90^\circ$
+    \item Invariant to all rotations
+    \item Zero\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    Rotating the input just reorders the four terms.  Test-time
+    augmentation does exactly this\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A $3\times3$ convolution filter on a $32\times32$ image has 9 weights.  About how many does a dense layer from that image to a $32\times32$ output have?
+    \begin{enumerate}
+    \item $9\times32$
+    \item $1024$
+    \item About $10^6$
+    \item About $10^{12}$\pause
+    \end{enumerate}
+  \item Answer: 3.\ About $10^6$\\
+    $32^4=1\,048\,576$.  Building in the symmetry removes parameters
+    and, with them, variance\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Why is the Deep Sets function $\rho\bigl(\sum_i\bm{\phi}(\bm{x}_i)\bigr)$ unchanged if we reorder the $\bm{x}_i$?
+    \begin{enumerate}
+    \item $\rho$ is linear
+    \item $\bm{\phi}$ is invertible
+    \item The $\bm{x}_i$ are sorted first
+    \item Addition does not depend on order\pause
+    \end{enumerate}
+  \item Answer: 4.\ Addition does not depend on order\\
+    Graph neural networks use the same trick, summing over neighbours\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A transformer without positional encodings reads ``dog bites man'' and ``man bites dog''.  What happens?
+    \begin{enumerate}
+    \item The outputs are the same, just permuted: it cannot tell the word orders apart
+    \item It gives completely unrelated outputs
+    \item It refuses to process repeated words
+    \item It sorts the words alphabetically\pause
+    \end{enumerate}
+  \item Answer: 1.\\
+    Self-attention is permutation-equivariant; positional encodings
+    break the symmetry\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 11}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Why use cosine similarity $\bm{a}^\tr\bm{b}/(\len{\bm{a}}\len{\bm{b}})$ rather than distance?
+    \begin{enumerate}
+    \item It is faster to compute
+    \item It is always positive
+    \item It does not change if $\bm{a}$ or $\bm{b}$ is scaled by a positive factor
+    \item It satisfies the triangular inequality\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    A clever normalisation builds in an invariance (e.g.\ to the
+    overall size of a feature vector)\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 12}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What does data augmentation do?
+    \begin{enumerate}
+    \item Builds the symmetry exactly into the network
+    \item Reduces the number of parameters
+    \item Speeds up training
+    \item Adds transformed copies of the data so the network can learn the invariance\pause
+    \end{enumerate}
+  \item Answer: 4.\\
+    It removes spurious rules by (artificially) increasing the data set\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

@@ -1,0 +1,34 @@
+%% Shared preamble for the self-test quizzes (AICE3001/AICE6002
+%% Mathematics of Machine Learning).
+%%
+%% One quiz per lecture, named after the lecture (calculus.tex is the quiz
+%% for lectures/calculus.tex).  Build with ./build.  Students use the
+%% stepped PDF (ppower4): each answer appears on the page after its
+%% question.  These are for students to do on their own; the in-lecture
+%% Vevox quizzes are in ../../quiz (private).
+
+\documentclass[25pt,landscape,footrule]{foils}
+%% The lectures' macros, read in place so the two cannot drift apart
+\input{../lectures/macros_gen}
+\backgroundsetup{contents={}}
+
+\usepackage{stmaryrd}
+\usepackage{ifthen}
+\usepackage{pdf14}
+
+%% Quiz figures first.  Give them names that no lecture figure uses
+%% (e.g. <lecture>_quiz), or LaTeX may pick up the lecture's figure.
+\graphicspath{ {figures/}{../lectures/figures/} }
+
+\date{}
+
+\newcommand{\quiz}[1]{\setcounter{page}{1}\foilhead{Mathematics of Machine Learning\\%
+\vfill
+\textcolor{red}{
+\begin{description}
+\item[Self-test quiz:] \textit{#1}
+\end{description}}
+\vfill
+{\normalsize\textcolor{TextColor}{Try each question before you turn the
+page: the answer appears on the next page.}}
+\vfill}}

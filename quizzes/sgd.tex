@@ -1,0 +1,224 @@
+%% Self-test quiz for lectures/sgd.tex -- build with ./build sgd
+\input{preamble}
+
+\begin{document}
+
+\quiz{Stochastic Gradient Descent}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Why use mini-batch gradients rather than the full gradient?
+    \begin{enumerate}
+    \item They are exact
+    \item Each one is much cheaper to compute
+    \item They remove the need for a learning rate
+    \item They guarantee the global minimum\pause
+    \end{enumerate}
+  \item Answer: 2.\ Each one is much cheaper to compute\\
+    A mini-batch gives a noisy estimate of the gradient at a fraction of
+    the cost, so we can take many more steps\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item With momentum $\bm{v}\leftarrow\gamma\,\bm{v}-r\,\grad f$, $\bm{x}\leftarrow\bm{x}+\bm{v}$, the gradient stays constant.  With $\gamma=0.9$, how big do the steps become, compared with plain gradient descent?
+    \begin{enumerate}
+    \item $0.9$ times
+    \item $1.9$ times
+    \item $10$ times
+    \item The same\pause
+    \end{enumerate}
+  \item Answer: 3.\ $10$ times\\
+    The velocity settles where $\bm{v}=\gamma\,\bm{v}-r\,\grad f$, i.e.
+    $\bm{v}=-r\,\grad f/(1-\gamma)$: consistent directions speed up\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Where does Nesterov momentum evaluate the gradient?
+    \begin{enumerate}
+    \item At $\bm{x}(t)$
+    \item At $\bm{x}(t)+\gamma\,\bm{v}(t)$
+    \item At $\bm{x}(t)-\gamma\,\bm{v}(t)$
+    \item At the average of the last few points\pause
+    \end{enumerate}
+  \item Answer: 2.\ At $\bm{x}(t)+\gamma\,\bm{v}(t)$\\
+    It looks where momentum is about to carry it\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item The condition number is $\kappa=10^4$.  With well-tuned momentum, the number of steps needed scales like
+    \begin{enumerate}
+    \item $100$ instead of $10^4$
+    \item $10^4$ instead of $10^8$
+    \item $\log(10^4)$ instead of $10^4$
+    \item $1$: momentum gives quadratic convergence\pause
+    \end{enumerate}
+  \item Answer: 1.\ $100$ instead of $10^4$\\
+    $\sqrt{\kappa}$ rather than $\kappa$.  The convergence is still
+    linear\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Under RMSProp, weight $w_1$ always has gradient about $0.001$ and $w_2$ about $100$.  How do their step sizes compare?
+    \begin{enumerate}
+    \item $w_2$ moves $10^5$ times further
+    \item $w_1$ moves $10^5$ times further
+    \item About the same: each moves about $r$ per step
+    \item Neither moves\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    Each step is divided by the root of the running average of the
+    squared gradient\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Why does Adam correct $M_i$ and $S_i$ with factors like $1/(1-(1-\beta)^{t+1})$?
+    \begin{enumerate}
+    \item To make the learning rate decay
+    \item The averages start at zero, so are too small early on
+    \item To add momentum
+    \item To stop the weights growing\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    After many steps the factor tends to 1 and has no effect\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item How does AdamW differ from Adam with an $L_2$ penalty in the loss?
+    \begin{enumerate}
+    \item It has no momentum
+    \item It is rotationally invariant
+    \item It uses the full Hessian
+    \item It applies weight decay directly to the weights\pause
+    \end{enumerate}
+  \item Answer: 4.\\
+    Through the loss, Adam's per-weight rescaling would weaken the
+    decay: $w_i\leftarrow w_i-r\,\eta\,w_i$ avoids this\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which method gives different results if you rotate the coordinate system?
+    \begin{enumerate}
+    \item Adam
+    \item Plain gradient descent
+    \item Newton's method
+    \item Gradient descent with momentum\pause
+    \end{enumerate}
+  \item Answer: 1.\ Adam\\
+    Adam and RMSProp rescale each coordinate separately (element-wise
+    operations), so they depend on the axes\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A hidden layer has 4 nodes.  How many ways can we permute them (with their weights) without changing the network?
+    \begin{enumerate}
+    \item $4$
+    \item $16$
+    \item $24$
+    \item $256$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $24$\\
+    $4!=24$, and with $\tanh$ each node's weights can also be negated\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A linear two-layer network computes $\mat{W}_2\mat{W}_1$.  How many weight settings give the same mapping?
+    \begin{enumerate}
+    \item One
+    \item $n!$
+    \item Infinitely many
+    \item Two\pause
+    \end{enumerate}
+  \item Answer: 3.\ Infinitely many\\
+    $(\mat{W}_2\mat{U})(\mat{U}^{-1}\mat{W}_1)=\mat{W}_2\mat{W}_1$ for any
+    invertible $\mat{U}$: a continuous symmetry\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 11}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Why use a short learning-rate warm-up when training a transformer with Adam?
+    \begin{enumerate}
+    \item To find the big valleys
+    \item To stop the first steps diverging before Adam's running averages settle
+    \item To reduce over-fitting
+    \item To save memory\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    Large steps come later; they are reduced again towards the end\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

@@ -1,0 +1,106 @@
+#!/usr/bin/env python
+"""Build the self-test quizzes.
+
+There is one quiz per lecture, named after it: quizzes/<id>.tex goes with
+lectures/<id>.tex.  The order comes from
+../lectures/lectures.yaml; lectures with no quiz are skipped.
+
+Each quiz becomes <id>.pdf here and ../site/quiz_pdf/<id>_quiz.pdf, both
+the stepped version (ppower4), so every answer appears only after its
+question.  The flattened pdflatex PDF, with all the answers showing, is
+kept only as build_tmp/<id>_prn.pdf.
+
+Usage:
+    ./build              build the quizzes that are out of date
+    ./build calculus     build just these
+    ./build --force      ignore timestamps
+    ./build --out DIR    write the PDFs to DIR instead of ../site/quiz_pdf
+                         (and leave lectures.html alone)
+
+Publishing to ../site/quiz_pdf also regenerates ../site/lectures.html
+(via lectures/lecturehtml), which links each published quiz.
+"""
+
+import os
+import shutil
+import subprocess
+import sys
+
+import yaml
+
+LECTURES = "../lectures"
+BUILD = "build_tmp"
+DEPS = ["preamble.tex", f"{LECTURES}/macros_gen.tex"]
+
+
+def newer(a, b):
+    if not os.path.exists(b):
+        return True
+    return os.path.exists(a) and os.path.getmtime(a) > os.path.getmtime(b)
+
+
+def run(cmd, quiet=False):
+    out = subprocess.DEVNULL if quiet else None
+    return subprocess.call(cmd, shell=True, stdout=out, stderr=out)
+
+
+def build_one(qid, out_dir):
+    print(f"--- {qid}")
+    if run(f"pdflatex -halt-on-error -interaction=nonstopmode {qid}", quiet=True) != 0:
+        print(f"    LaTeX FAILED -- see {qid}.log")
+        return False
+    run(f"pdflatex -interaction=nonstopmode {qid}", quiet=True)
+    # The pdflatex PDF shows every answer, so move it out of the way and
+    # leave the stepped one as <id>.pdf (ppower4 cannot overwrite its input)
+    os.makedirs(BUILD, exist_ok=True)
+    flat = f"{BUILD}/{qid}_prn.pdf"
+    stepped = f"{BUILD}/{qid}_pp4.pdf"
+    shutil.move(f"{qid}.pdf", flat)
+    if run(f"ppower4 {flat} {stepped}", quiet=True) != 0 or not os.path.exists(stepped):
+        print("    ppower4 FAILED -- nothing published")
+        return False
+    shutil.copy(stepped, f"{qid}.pdf")
+    os.makedirs(out_dir, exist_ok=True)
+    shutil.copy(stepped, f"{out_dir}/{qid}_quiz.pdf")
+    return True
+
+
+def update_lectures_html():
+    """Regenerate <site_dir>/lectures.html, whose "Self-test quiz" links
+    appear only once a quiz has been published.  lecturehtml uses paths
+    relative to lectures/, so run it from there."""
+    lectures = os.path.join(os.path.dirname(os.path.abspath(__file__)), LECTURES)
+    subprocess.run([sys.executable, "lecturehtml"], cwd=lectures)
+
+
+def main():
+    args = sys.argv[1:]
+    force = "--force" in args
+    out_dir = "../site/quiz_pdf"
+    if "--out" in args:
+        out_dir = args[args.index("--out") + 1]
+        args.remove(out_dir)
+    names = [a for a in args if not a.startswith("-")]
+
+    with open(f"{LECTURES}/lectures.yaml") as f:
+        order = yaml.safe_load(f)["lectures"]
+    for n in names:
+        if n not in order:
+            print(f"WARNING: {n} is not in lectures.yaml")
+    wanted = [q for q in order if os.path.exists(f"{q}.tex") and (not names or q in names)]
+
+    failed = []
+    for q in wanted:
+        target = f"{out_dir}/{q}_quiz.pdf"
+        if force or names or any(newer(d, target) for d in [f"{q}.tex"] + DEPS):
+            if not build_one(q, out_dir):
+                failed.append(q)
+    if out_dir == "../site/quiz_pdf":
+        update_lectures_html()          # link the quizzes just published
+    if failed:
+        print("FAILED:", " ".join(failed))
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

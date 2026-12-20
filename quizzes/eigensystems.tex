@@ -1,0 +1,226 @@
+%% Self-test quiz for lectures/eigensystems.tex -- build with ./build eigensystems
+\input{preamble}
+
+\begin{document}
+
+\quiz{Eigensystems}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What are the eigenvalues of $\bigl(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\bigr)$?
+    \begin{enumerate}
+    \item $2$ and $2$
+    \item $3$ and $-1$
+    \item $3$ and $1$
+    \item $4$ and $0$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $3$ and $1$\\
+    $\det\bigl(\begin{smallmatrix}2-\lambda&1\\1&2-\lambda\end{smallmatrix}\bigr)=(2-\lambda)^2-1=0$.
+    Check: the eigenvalues sum to the trace, 4\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which is an eigenvector of $\bigl(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\bigr)$ with eigenvalue 3?
+    \begin{enumerate}
+    \item $(1,1)^\tr$
+    \item $(1,-1)^\tr$
+    \item $(1,0)^\tr$
+    \item $(2,1)^\tr$\pause
+    \end{enumerate}
+  \item Answer: 1.\ $(1,1)^\tr$\\
+    $\bigl(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\bigr)(1,1)^\tr=(3,3)^\tr$.
+    $(1,-1)^\tr$ is the eigenvector with eigenvalue 1, orthogonal to it\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is guaranteed for every real symmetric $n\times n$ matrix?
+    \begin{enumerate}
+    \item Its eigenvalues are positive
+    \item It is invertible
+    \item Its eigenvalues are all different
+    \item It has $n$ real, orthogonal eigenvectors with real eigenvalues\pause
+    \end{enumerate}
+  \item Answer: 4.\\
+    A symmetric matrix can have zero or negative eigenvalues, and
+    repeated ones (the identity, say)\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\mat{V}$ is an orthogonal matrix.  What is $\mat{V}^{-1}$?
+    \begin{enumerate}
+    \item $\mat{V}$
+    \item $\mat{V}^\tr$
+    \item $-\mat{V}$
+    \item It need not exist\pause
+    \end{enumerate}
+  \item Answer: 2.\ $\mat{V}^\tr$\\
+    $\mat{V}^\tr\mat{V}=\mat{V}\,\mat{V}^\tr=\mat{I}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What does an orthogonal matrix preserve?
+    \begin{enumerate}
+    \item Lengths, but not angles
+    \item Directions
+    \item Lengths and angles
+    \item Nothing in general\pause
+    \end{enumerate}
+  \item Answer: 3.\ Lengths and angles\\
+    $(\mat{V}\bm{x})^\tr(\mat{V}\bm{y})=\bm{x}^\tr\bm{y}$: it is a rotation,
+    possibly with a reflection\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A symmetric $\mat{M}$ has eigenvalues $4$ and $0.01$.  What are the eigenvalues of $\mat{M}^{-1}$?
+    \begin{enumerate}
+    \item $4$ and $0.01$
+    \item $-4$ and $-0.01$
+    \item $0.25$ and $0.01$
+    \item $0.25$ and $100$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $0.25$ and $100$\\
+    $\mat{M}^{-1}=\mat{V}\,\mat{\Lambda}^{-1}\mat{V}^\tr$: same eigenvectors,
+    eigenvalues inverted.  The small one becomes the large one\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A symmetric matrix has eigenvalues $5$, $-2$ and $0.1$.  What is its condition number?
+    \begin{enumerate}
+    \item $50$
+    \item $2.5$
+    \item $-50$
+    \item $5.1$\pause
+    \end{enumerate}
+  \item Answer: 1.\ $50$\\
+    $|\lambda_{\max}|/|\lambda_{\min}|=5/0.1$, using absolute values\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A symmetric $3\times3$ matrix has eigenvalues $4$, $0$ and $1$.  What is its rank?
+    \begin{enumerate}
+    \item $3$
+    \item $2$
+    \item $1$
+    \item $5$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $2$\\
+    The rank is the number of non-zero eigenvalues.  The eigenvector
+    with eigenvalue 0 spans the null space\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item The pseudo-inverse $\mat{V}\,\mat{\Lambda}^+\mat{V}^\tr$ solves $\mat{M}\,\bm{x}=\bm{b}$ for a rank-deficient $\mat{M}$.  Which solution does it give?
+    \begin{enumerate}
+    \item The one with the largest norm
+    \item A random one
+    \item The one with no component in the null space
+    \item It cannot give one, as $\mat{M}$ is not invertible\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    Adding any null-space vector gives another solution; leaving it out
+    gives the smallest norm\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item How many linearly independent eigenvectors does $\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$ have?
+    \begin{enumerate}
+    \item $0$
+    \item $1$
+    \item $2$
+    \item $2$, but they are complex\pause
+    \end{enumerate}
+  \item Answer: 2.\ $1$\\
+    The eigenvalue 1 is repeated, but only multiples of $(1,0)^\tr$ are
+    eigenvectors: the matrix is \emph{defective}\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 11}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A real non-symmetric matrix has eigenvalue $1+2\,\ii$.  Which other eigenvalue must it have?
+    \begin{enumerate}
+    \item $-1-2\,\ii$
+    \item $-1+2\,\ii$
+    \item $2+\ii$
+    \item $1-2\,\ii$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $1-2\,\ii$\\
+    Complex eigenvalues (and eigenvectors) of a real matrix come in
+    complex conjugate pairs\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

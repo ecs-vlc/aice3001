@@ -1,0 +1,206 @@
+%% Self-test quiz for lectures/optimisation.tex -- build with ./build optimisation
+\input{preamble}
+
+\begin{document}
+
+\quiz{Optimisation}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Take one Newton step, $x'=x-f'(x)/f''(x)$, on $f(x)=(x-3)^2$ from $x=10$.  Where do you land?
+    \begin{enumerate}
+    \item $10$
+    \item $7$
+    \item $3$
+    \item $-4$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $3$\\
+    $10-14/2=3$.  On a quadratic, Newton jumps straight to the minimum\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Near a minimum, Newton's method is a distance $\epsilon$ away.  About how far away is it after one more step?
+    \begin{enumerate}
+    \item $\epsilon/2$
+    \item $\epsilon^2$
+    \item $0.9\,\epsilon$
+    \item Exactly 0\pause
+    \end{enumerate}
+  \item Answer: 2.\ $\epsilon^2$\\
+    This is \emph{quadratic} convergence: $\epsilon$, $\epsilon^2$,
+    $\epsilon^4$, \dots\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Near a minimum the Hessian has eigenvalues $100$ and $1$.  For which step sizes $r$ does gradient descent converge?
+    \begin{enumerate}
+    \item $r<2$
+    \item $r<1$
+    \item $r<0.01$
+    \item $r<0.02$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $r<0.02$\\
+    Along each eigenvector the error is multiplied by $1-r\,\lambda_i$,
+    which needs $|1-r\,\lambda_i|<1$, so $r<2/\lambda_{\max}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Following on, with $r=0.015$: by what factor is the error along the steep eigenvector ($\lambda=100$) multiplied each step?
+    \begin{enumerate}
+    \item $-0.5$
+    \item $0.5$
+    \item $-1.5$
+    \item $0.985$\pause
+    \end{enumerate}
+  \item Answer: 1.\ $-0.5$\\
+    $1-0.015\times100=-0.5$: it overshoots the minimum each step, but
+    still converges\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Following on: the condition number is $\kappa=100$.  At best, what factor does the flat direction shrink by per step?
+    \begin{enumerate}
+    \item $0.5$
+    \item $0.01$
+    \item $0.98$
+    \item $0$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $0.98$\\
+    $1-2/\kappa$.  Linear convergence this slow takes hundreds of steps\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Line minimisation in a narrow valley
+    \begin{enumerate}
+    \item zig-zags, each step at right angles to the last
+    \item goes straight to the minimum
+    \item diverges
+    \item needs the Hessian\pause
+    \end{enumerate}
+  \item Answer: 1.\\
+    At the line minimum the new gradient is perpendicular to the line
+    just searched\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What can go wrong with Newton's method far from a minimum?
+    \begin{enumerate}
+    \item It converges too slowly
+    \item It needs a learning rate
+    \item It can go in the wrong direction, even towards a maximum
+    \item Nothing: it always works\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    The quadratic approximation it relies on is poor far away.  Follow
+    the gradient until close\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Conjugate gradient on a quadratic function of $d$ variables reaches the minimum in at most
+    \begin{enumerate}
+    \item $1$ step
+    \item $d$ steps
+    \item $d^2$ steps
+    \item It never reaches it exactly\pause
+    \end{enumerate}
+  \item Answer: 2.\ $d$ steps\\
+    It uses curvature information without computing the Hessian
+    (ignoring rounding errors)\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A deep network has $N=10^9$ parameters.  How many elements does its Hessian have?
+    \begin{enumerate}
+    \item $10^9$
+    \item $2\times10^9$
+    \item $10^{12}$
+    \item $10^{18}$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $10^{18}$\\
+    $N^2$ elements: impossible even to store.  L-BFGS keeps only a few
+    recent steps, using $O(N)$ memory\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In Levenberg--Marquardt, the predicted reduction in error turns out to be accurate.  What happens to $\nu$?
+    \begin{enumerate}
+    \item It increases, to take smaller steps
+    \item It decreases, making the step more Newton-like
+    \item It is set to zero for good
+    \item It stays the same\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    $\nu$ limits the step size.  When the quadratic model is
+    trustworthy, trust it more\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

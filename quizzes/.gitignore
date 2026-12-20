@@ -1,0 +1,4 @@
+# flat (all answers showing) and stepped PDFs live here; the published
+# copies are site/quiz_pdf/<id>_quiz.pdf
+build_tmp/
+/*.pdf

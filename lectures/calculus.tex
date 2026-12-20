@@ -43,7 +43,7 @@
 \begin{PauseHighLight}
   \begin{itemize}
   \item Calculus is a fundamental tool of mathematical analysis\pause
-  \item In machine learning differentiation is fundamental tool in
+  \item In machine learning differentiation is a fundamental tool in
     optimisation\pause
   \item Integration is an essential tool in taking expectations over
     continuous distributions\pause
@@ -353,7 +353,7 @@
 
 
 %%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
-\Outline % Differentiation in High Dimenstions
+\Outline % Differentiation in High Dimensions
 %%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{slide}
@@ -363,12 +363,12 @@
   \begin{itemize}
   \item When working with functions $f:\mathbb{R}^n \rightarrow
     \mathbb{R}$ in many dimensions then there will typically be
-    different derivative in different directions\pause
+    different derivatives in different directions\pause
   \item To compute the derivative in a direction
     $\bm{u} \in \mathbb{R}^n$ (where $\len{\bm{u}}=1$) at a point
     $\bm{x} \in \mathbb{R}^n$ we use
     \begin{align*}
-      \partial_{\bm{u}} F(\bm{x}) = \lim_{\epsilon\rightarrow0}\;
+      \partial_{\bm{u}} f(\bm{x}) = \lim_{\epsilon\rightarrow0}\;
       \frac{f(\bm{x}+ \epsilon \bm{u}) - f(\bm{x})}{\epsilon}\pause
     \end{align*}
   \item If $\bm{u} = \bm{\delta}_i = (0,\ldots,0,1,0,\ldots,0)^\tr$
@@ -504,13 +504,13 @@
     f(\bm{g}(\bm{x}))$\pause.  Note
     that,
     \begin{align*}
-      x&\in \mathbb{R}^n
+      \bm{x}&\in \mathbb{R}^n
       & \bm{g}:\mathbb{R}^n & \rightarrow \mathbb{R}^m
       & f:\mathbb{R}^m & \rightarrow \mathbb{R}
       & h:\mathbb{R}^n & \rightarrow \mathbb{R}\pause
     \end{align*}
   \item The vector valued function $\bm{g}(\bm{x})$ can be seen as $m$
-    independent function $
+    independent functions $
       \bm{g}(\bm{x}) =
       \begin{pmatrix}
         g_1(\bm{x}) \\ g_2(\bm{x}) \\ \vdots \\ g_m(\bm{x})
@@ -601,7 +601,7 @@
     $\mat{W}$\pause
   \item This occurs at a point $\mat{W}^*$ where $L(\mat{W})$ does not
     increase as we change $\mat{W}$ in any way\pause
-  \item That is, we seek a $\mat{W}^*$ such that, for any matrices $\mat{U}$
+  \item That is, we seek a $\mat{W}^*$ such that, for any matrix $\mat{U}$
     \begin{align*}
       L(\mat{W}^*+\epsilon \mat{U}) - L(\mat{W}^*) = O(\epsilon^2)\pause
     \end{align*}

@@ -6,6 +6,7 @@ Differences from the old lectures/lecturehtml:
   * subsidiary.yml is optional (the old script crashed when it was absent)
   * links the subsidiary notes in ../site/notes_pdf when they exist, and
     merges them (in course order) into notes_pdf/notes.pdf
+  * links the self-test quizzes in ../site/quiz_pdf when they exist
   * it does NOT git add/commit/push -- generate the html, review it, then
     commit and push yourself
 """
@@ -114,6 +115,10 @@ def main():
             # only link them once a PDF has actually been published
             if os.path.isfile(f"{SITE}/notes_pdf/{lec.id}.pdf"):
                 html.write(f'<li><a href="notes_pdf/{lec.id}.pdf">Subsidiary notes</a></li>\n')
+            # self-test quizzes are built by ../quizzes/build (stepped PDF:
+            # each answer appears after its question)
+            if os.path.isfile(f"{SITE}/quiz_pdf/{lec.id}_quiz.pdf"):
+                html.write(f'<li><a href="quiz_pdf/{lec.id}_quiz.pdf">Self-test quiz</a></li>\n')
             html.write('</ul>\n')
             html.write('</div>\n')
 

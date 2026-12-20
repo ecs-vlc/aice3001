@@ -219,14 +219,14 @@
       \av{\left(\strut f(\bm{x})-m(\bm{x})\right)
       \left(\strut f(\bm{y})-m(\bm{y})\right)} = k(\bm{x},\bm{y})\pause
     \end{align*}
-  \item This is sometimes know as a \emph{kernel}\pause---it must be positive
+  \item This is sometimes known as a \emph{kernel}\pause---it must be positive
     semi-definite\pause{} (just like in SVMs)\pauseb
   \item It is a free ``parameter'' that the user gets to choose (although we
     can learn its parameters too)\pause
   \item If $k(\bm{x},\bm{y})$ is a function of $\bm{x}-\bm{y}$ it is
     \emph{``stationary''}\pause
   \item If $k(\bm{x},\bm{y})$ is a function of $\|\bm{x}-\bm{y}\|$ it is
-    also \emph{``isometric''}\pause
+    also \emph{``isotropic''}\pause
   \end{itemize}
 \end{PauseHighLight}
 
@@ -295,8 +295,8 @@
   \begin{itemize}
   \item Given some data points
     $\mathcal{D} = \left( (\bm{x}_i, y_i) \big\vert i=1,\ldots, m
-    \right)$ the likelihood (assuming Gaussian error are independence
-    of the data point) is given by\vspace*{-0.3cm}
+    \right)$ the likelihood (assuming independent Gaussian errors
+    at the data points) is given by\vspace*{-0.3cm}
     \begin{align*}
       p(\mathcal{D}| f) = \prod_{i=1}^m
       \mathcal{N}\left(y_i\big\vert f(\bm{x}_i), \sigma^2\right)\pause
@@ -399,7 +399,7 @@
     $\bm{x}$ to have many features so we are doing multi-dimensional
     regression\pause
   \item Gaussian process inference were first used in spatial problems
-    where it was known as \emph{krigging}\pause
+    where it was known as \emph{kriging}\pause
   \item It was re-invented by the machine learning community who call it
     Gaussian Processes (GP)\pause
   \end{itemize}
@@ -486,7 +486,7 @@
   \item We can find this by using gradient search of
     $p(\mathcal{D}|\bm{\phi})$\pause
   \item This is sometimes referred to as ML-II\pause
-  \item Normally even this can be difficult, but for GP its not too
+  \item Normally even this can be difficult, but for GP it's not too
     difficult\pause
   \end{itemize}
 \end{PauseHighLight}
@@ -652,7 +652,7 @@
     classification?)\pause
   \item Because all calculations involve Gaussian integrals we can
     compute everything in closed form\pause
-  \item (Actually its a pain to do the mathematics because you end up
+  \item (Actually it's a pain to do the mathematics because you end up
     working with inverse of matrices)\pause
   \item Fairly generic (black-box) technique because the prior captures
     many continuity constraints\pause

@@ -1,0 +1,206 @@
+%% Self-test quiz for lectures/wasserstein.tex -- build with ./build wasserstein
+\input{preamble}
+
+\begin{document}
+
+\quiz{Optimal Transport and the Wasserstein Distance}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item When is $\KL{p}{q}$ infinite?
+    \begin{enumerate}
+    \item When $p$ and $q$ have different means
+    \item When $p(\bm{x})=0$ where $q(\bm{x})>0$
+    \item When $q(\bm{x})=0$ where $p(\bm{x})>0$
+    \item Never\pause
+    \end{enumerate}
+  \item Answer: 3.\ When $q(\bm{x})=0$ where $p(\bm{x})>0$\\
+    Then $\log(p/q)$ diverges where $p$ puts mass.  Two distributions
+    can look alike yet have infinite KL\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $p$ puts all its mass at $x=0$ and $q$ all its mass at $x=3$.  What is $W(p,q)$?
+    \begin{enumerate}
+    \item $3$
+    \item $9$
+    \item $\infty$
+    \item $1$\pause
+    \end{enumerate}
+  \item Answer: 1.\ $3$\\
+    Move all the mass a distance 3.  KL would be infinite either way
+    round\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $p$ is uniform on $\{0,1\}$ and $q$ is uniform on $\{2,3\}$.  What is $W(p,q)$?
+    \begin{enumerate}
+    \item $1$
+    \item $2.5$
+    \item $3$
+    \item $2$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $2$\\
+    Move $0\to2$ and $1\to3$: each half of the mass moves 2\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Two samples, $\{1,5,3\}$ and $\{4,2,6\}$.  What is the Wasserstein distance between them?
+    \begin{enumerate}
+    \item $0$
+    \item $1$
+    \item $2$
+    \item $3$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $1$\\
+    Sort both, $1,3,5$ and $2,4,6$, and match in order: every point
+    moves 1\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In one dimension, $W(p,q)=\int|F_p(x)-F_q(x)|\,\dd x$.  What is this?
+    \begin{enumerate}
+    \item The largest gap between the CDFs
+    \item The area between the densities
+    \item The area between the two CDFs
+    \item The difference in means\pause
+    \end{enumerate}
+  \item Answer: 3.\ The area between the two CDFs\\
+    It holds in one dimension only; in higher dimensions we must solve
+    the optimisation\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A transport plan $\gamma(\bm{x},\bm{y})$ must satisfy which constraints?
+    \begin{enumerate}
+    \item $\int\gamma\,\dd\bm{y}=p(\bm{x})$ and $\int\gamma\,\dd\bm{x}=q(\bm{y})$
+    \item $\gamma(\bm{x},\bm{y})=p(\bm{x})\,q(\bm{y})$
+    \item $\gamma$ is symmetric
+    \item $\int\gamma\,\dd\bm{x}\,\dd\bm{y}=W$\pause
+    \end{enumerate}
+  \item Answer: 1.\ $\int\gamma\,\dd\bm{y}=p(\bm{x})$ and $\int\gamma\,\dd\bm{x}=q(\bm{y})$\\
+    All the mass of $p$ leaves and all the mass of $q$ arrives.
+    $p(\bm{x})\,q(\bm{y})$ is one allowed plan, but rarely the cheapest\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item The Kantorovich--Rubinstein dual writes $W(p,q)$ as a maximum of $\av[p]{\alpha}-\av[q]{\alpha}$ over which functions $\alpha$?
+    \begin{enumerate}
+    \item All functions
+    \item Probability densities
+    \item 1-Lipschitz functions
+    \item Linear functions\pause
+    \end{enumerate}
+  \item Answer: 3.\ 1-Lipschitz functions\\
+    Then $|\alpha(\bm{x})-\alpha(\bm{y})|\le\len{\bm{x}-\bm{y}}$, i.e.
+    $\len{\grad\alpha}\le1$ everywhere\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Why does a Wasserstein GAN train more reliably than a standard GAN?
+    \begin{enumerate}
+    \item Its generator is smaller
+    \item It needs no discriminator or critic
+    \item It uses KL instead
+    \item Its critic still gives a useful gradient when the distributions do not overlap\pause
+    \end{enumerate}
+  \item Answer: 4.\\
+    A discriminator that is too good gives the generator no useful
+    gradient; $W$ still says how far the mass must move\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In Sinkhorn's algorithm, what is the effect of a larger $\epsilon$?
+    \begin{enumerate}
+    \item Faster, but a blurrier transport plan
+    \item Slower, but more exact
+    \item The exact Wasserstein distance
+    \item No effect\pause
+    \end{enumerate}
+  \item Answer: 1.\ Faster, but a blurrier transport plan\\
+    As $\epsilon\rightarrow0$ we recover the exact transport cost\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Using $W_2^2=(\mu_1-\mu_2)^2+(\sigma_1-\sigma_2)^2$ in one dimension, what is $W_2^2$ between $\mathcal{N}(0,1)$ and $\mathcal{N}(1,4)$?
+    \begin{enumerate}
+    \item $1$
+    \item $2$
+    \item $4$
+    \item $10$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $2$\\
+    $\sigma_2=2$, so $1^2+(1-2)^2$.  FID computes this for Gaussians
+    fitted to network features\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

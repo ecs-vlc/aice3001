@@ -1,0 +1,207 @@
+%% Self-test quiz for lectures/mappings.tex -- build with ./build mappings
+\input{preamble}
+
+\begin{document}
+
+\quiz{Understand Mappings}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item We have $m$ data points with $p$ features each.  What shape is the design matrix $\mat{X}$?
+    \begin{enumerate}
+    \item $p\times m$
+    \item $m\times p$
+    \item $m\times m$
+    \item $p\times p$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $m\times p$\\
+    One row $\bm{x}_k^\tr$ per data point, one column per feature\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Setting the gradient of $\len{\mat{X}\,\bm{w}-\bm{y}}^2$ to zero gives which equation?
+    \begin{enumerate}
+    \item $\mat{X}\,\bm{w}=\bm{y}$
+    \item $\mat{X}\,\mat{X}^\tr\bm{w}=\bm{y}$
+    \item $\mat{X}^\tr\mat{X}\,\bm{w}=\mat{X}^\tr\bm{y}$
+    \item $\bm{w}=\mat{X}^\tr\bm{y}$\pause
+    \end{enumerate}
+  \item Answer: 3.\ $\mat{X}^\tr\mat{X}\,\bm{w}=\mat{X}^\tr\bm{y}$\\
+    The gradient is $2\bra{\mat{X}^\tr\mat{X}\,\bm{w}-\mat{X}^\tr\bm{y}}$.
+    When $\mat{X}^\tr\mat{X}$ is invertible, $\bm{w}=\mat{X}^+\bm{y}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which of these is always true of $\mat{X}^\tr\mat{X}$?
+    \begin{enumerate}
+    \item It is symmetric
+    \item It is invertible
+    \item It equals $\mat{X}\,\mat{X}^\tr$
+    \item It is diagonal\pause
+    \end{enumerate}
+  \item Answer: 1.\ It is symmetric\\
+    $(\mat{X}^\tr\mat{X})^\tr=\mat{X}^\tr\mat{X}^{\tr\tr}=\mat{X}^\tr\mat{X}$.
+    It is not invertible when $m<p$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item We fit $y=w_0+w_1x+\cdots+w_5x^5$ to 4 data points.  How many exact fits are there?
+    \begin{enumerate}
+    \item None
+    \item Exactly one
+    \item Four
+    \item Infinitely many\pause
+    \end{enumerate}
+  \item Answer: 4.\ Infinitely many\\
+    Six unknowns and four equations: the problem is under-constrained
+    and the inverse is ill-posed\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In the lecture, changing $y_2$ by $0.05\%$ moved $\bm{w}$ from $(1,1)^\tr$ to $(0,2)^\tr$.  Why?
+    \begin{enumerate}
+    \item Rounding error in the computer
+    \item $\mat{X}$ was singular
+    \item $\mat{X}$ has a tiny eigenvalue, and the data hardly constrain $\bm{w}$ in that direction
+    \item The data were noisy\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    The two features were nearly the same, so the data cannot tell how
+    to share the weight between them: the matrix is ill-conditioned\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item The ratio of largest to smallest eigenvalue of $\mat{X}$ is $10^8$.  Roughly what is it for $\mat{X}^\tr\mat{X}$?
+    \begin{enumerate}
+    \item $10^4$
+    \item $10^8$
+    \item $2\times10^8$
+    \item $10^{16}$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $10^{16}$\\
+    Forming $\mat{X}^\tr\mat{X}$ squares the ratio, which is beyond the
+    $\sim$16 significant figures of a double\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item How should you compute a least squares fit in practice?
+    \begin{enumerate}
+    \item Compute $(\mat{X}^\tr\mat{X})^{-1}$, then multiply by $\mat{X}^\tr\bm{y}$
+    \item Use a least squares solver that works with $\mat{X}$ directly
+    \item Compute $\mat{X}^{-1}\bm{y}$
+    \item Any of these: they give the same answer\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    For example \texttt{np.linalg.lstsq(X, y)}.  The pseudo-inverse
+    formula is for understanding, not for computing\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which of these does \emph{not} cause ill-conditioning?
+    \begin{enumerate}
+    \item Nearly collinear features (height in cm and in inches)
+    \item Polynomial features $x,x^2,\ldots,x^9$ for $x\in[0,1]$
+    \item Features on very different scales
+    \item Many more data points than parameters, with unrelated features\pause
+    \end{enumerate}
+  \item Answer: 4.\\
+    Plenty of data and independent features give a well-conditioned
+    problem.  Different scales are fixed by standardising\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What does adding $\eta\,\len{\bm{w}}^2_2$ to the loss do for an under-constrained linear regression?
+    \begin{enumerate}
+    \item It makes the data fit exactly
+    \item It makes the solution unique
+    \item It increases the number of solutions
+    \item It removes the need for data\pause
+    \end{enumerate}
+  \item Answer: 2.\ It makes the solution unique\\
+    Among the many solutions, it picks out a ``simplest'' one: a small
+    $\bm{w}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item When $m<p$, which solution does \texttt{lstsq} return?
+    \begin{enumerate}
+    \item The exact fit with the smallest $\len{\bm{w}}$
+    \item A random exact fit
+    \item $\bm{w}=\bm{0}$
+    \item An error, as there is no unique solution\pause
+    \end{enumerate}
+  \item Answer: 1.\ The exact fit with the smallest $\len{\bm{w}}$\\
+    The minimum-norm solution is one version of the ``simplest''
+    solution; the SVD shows why\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

@@ -1,0 +1,225 @@
+%% Self-test quiz for lectures/information.tex -- build with ./build information
+\input{preamble}
+
+\begin{document}
+
+\quiz{Information Theory}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $H_X=1.5$ bits and $H_{Y|X}=0.5$ bits.  What is the joint entropy $H_{X,Y}$?
+    \begin{enumerate}
+    \item $1$ bit
+    \item $2$ bits
+    \item $0.75$ bits
+    \item $1.5$ bits\pause
+    \end{enumerate}
+  \item Answer: 2.\ $2$ bits\\
+    $H_{X,Y}=H_X+H_{Y|X}$, from $\Prob{X,Y}=\Prob{Y\mid X}\,\Prob{X}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $H_X=2$ bits and $H_{X|Y}=0.5$ bits.  What is the mutual information $I_{X;Y}$?
+    \begin{enumerate}
+    \item $2.5$ bits
+    \item $0.5$ bits
+    \item $4$ bits
+    \item $1.5$ bits\pause
+    \end{enumerate}
+  \item Answer: 4.\ $1.5$ bits\\
+    $I_{X;Y}=H_X-H_{X|Y}$: the uncertainty about $X$ removed by seeing
+    $Y$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item When is $I_{X;Y}=0$?
+    \begin{enumerate}
+    \item When $X=Y$
+    \item When $X$ and $Y$ are independent
+    \item When $H_X=0$ and $H_Y=1$
+    \item Never\pause
+    \end{enumerate}
+  \item Answer: 2.\ When $X$ and $Y$ are independent\\
+    Then $H_{X|Y}=H_X$: seeing $Y$ tells us nothing about $X$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item A binary channel flips each bit independently with probability $f=0.5$.  What is its capacity?
+    \begin{enumerate}
+    \item $0$ bits per bit
+    \item $0.5$ bits per bit
+    \item $1$ bit per bit
+    \item $0.531$ bits per bit\pause
+    \end{enumerate}
+  \item Answer: 1.\ $0$ bits per bit\\
+    $C=1-H(f)$ and $H(0.5)=1$: the output is independent of the input.
+    (With $f=1$ the capacity is 1: just flip every bit back)\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Coding $X\sim p$ with the code for $q$ takes $2.5$ bits on average; $H_p=2$ bits.  What is $\KL{p}{q}$?
+    \begin{enumerate}
+    \item $4.5$ bits
+    \item $1.25$ bits
+    \item $0.5$ bits
+    \item $2$ bits\pause
+    \end{enumerate}
+  \item Answer: 3.\ $0.5$ bits\\
+    The cross-entropy is $H_p+\KL{p}{q}$: KL is the extra length from
+    using the wrong distribution\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Why does training a classifier with the cross-entropy loss make its probabilities $q$ close to the true $p$?
+    \begin{enumerate}
+    \item The cross-entropy is $H_p+\KL{p}{q}$, and $H_p$ does not depend on the model
+    \item It minimises the squared error
+    \item It maximises the entropy of $q$
+    \item It does not: it only gets the class right\pause
+    \end{enumerate}
+  \item Answer: 1.\\
+    Minimising the cross-entropy minimises $\KL{p}{q}$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item When does the ELBO equal $\log f(\data)$?
+    \begin{enumerate}
+    \item Always
+    \item When $g$ is uniform
+    \item When $g(\bm{\theta}\mid\bm{\phi})$ equals the true posterior
+    \item Never\pause
+    \end{enumerate}
+  \item Answer: 3.\ When $g(\bm{\theta}\mid\bm{\phi})$ equals the true posterior\\
+    $\Phi(\bm{\phi})=\log f(\data)-\KL{g}{f(\bm{\theta}\mid\data)}$, and KL is
+    zero only when they are equal\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Writing the ELBO as $L_g+H_g$, what does the entropy term $H_g$ do?
+    \begin{enumerate}
+    \item Makes $g$ fit the data
+    \item Rewards spreading $g$ out rather than concentrating it at one point
+    \item Penalises complex models
+    \item Normalises the posterior\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    Without it, maximising $L_g$ alone puts all of $g$ at the MAP
+    solution\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In minimum description length, the cost $-m\log\Delta$ of sending errors to accuracy $\Delta$
+    \begin{enumerate}
+    \item favours complex models
+    \item favours simple models
+    \item is the same for every model, so does not affect the choice
+    \item must be minimised by choosing $\Delta$ large\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    Only the cost of the parameters plus the cost of the errors differs
+    between models\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item In the MDL reading of a VAE, what is the KL term $\KL{q_{\bm{\phi}}(\bm{z}\mid\bm{x})}{\mathcal{N}(\bm{0},\mat{I})}$?
+    \begin{enumerate}
+    \item The cost of sending the errors
+    \item The reconstruction error
+    \item The entropy of the data
+    \item The cost of communicating the latent code\pause
+    \end{enumerate}
+  \item Answer: 4.\\
+    The repair cost is $-\log p_{\bm{\theta}}(\bm{x}\mid\bm{z})$; minimising the
+    sum is minimising a description length\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 11}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What is the ``information gain'' used to choose splits in decision trees?
+    \begin{enumerate}
+    \item The entropy of the label
+    \item The mutual information between the feature and the label
+    \item The KL divergence between two features
+    \item The number of leaves\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    It is how much knowing the feature reduces the uncertainty in the
+    label\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}

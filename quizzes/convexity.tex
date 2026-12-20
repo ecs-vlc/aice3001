@@ -1,0 +1,225 @@
+%% Self-test quiz for lectures/convexity.tex -- build with ./build convexity
+\input{preamble}
+
+\begin{document}
+
+\quiz{Convexity}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 1}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which region of the plane is \emph{not} convex?
+    \begin{enumerate}
+    \item A disc
+    \item A half-plane
+    \item A triangle
+    \item A ring (annulus)\pause
+    \end{enumerate}
+  \item Answer: 4.\ A ring (annulus)\\
+    A line between opposite sides of a ring passes through the hole\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 2}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which function is convex (convex-up) on its whole domain?
+    \begin{enumerate}
+    \item $\log(x)$
+    \item $\e{c\,x}$
+    \item $\sin(x)$
+    \item $-x^2$\pause
+    \end{enumerate}
+  \item Answer: 2.\ $\e{c\,x}$\\
+    Its second derivative $c^2\e{c\,x}\ge0$.  $\log(x)$ and $-x^2$ are
+    concave; $\sin(x)$ is neither\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 3}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which is true of a linear function $f(x)=m\,x+c$?
+    \begin{enumerate}
+    \item It is strictly convex
+    \item It is neither convex nor concave
+    \item It is both convex and concave
+    \item It is convex only if $m>0$\pause
+    \end{enumerate}
+  \item Answer: 3.\ It is both convex and concave\\
+    It satisfies the defining inequality with equality\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 4}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $f(x)=x^4$ has $f''(0)=0$.  Is it strictly convex?
+    \begin{enumerate}
+    \item No, because $f''(0)=0$
+    \item Yes: $f''>0$ everywhere is sufficient but not necessary
+    \item It is not even convex
+    \item Only for $x>0$\pause
+    \end{enumerate}
+  \item Answer: 2.\\
+    The chord between any two distinct points lies strictly above the
+    curve\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 5}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $f$ and $g$ are convex.  Which of these need \emph{not} be convex?
+    \begin{enumerate}
+    \item $f+g$
+    \item $3\,f$
+    \item $f(x)+5\,x$
+    \item $f-g$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $f-g$\\
+    Only non-negative combinations are guaranteed: $0-x^2$ is concave\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 6}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $\mat{M}_1$ and $\mat{M}_2$ are positive semi-definite.  Which is guaranteed to be positive semi-definite?
+    \begin{enumerate}
+    \item $0.3\,\mat{M}_1+0.7\,\mat{M}_2$
+    \item $\mat{M}_1-\mat{M}_2$
+    \item $-\mat{M}_1$
+    \item All of these\pause
+    \end{enumerate}
+  \item Answer: 1.\ $0.3\,\mat{M}_1+0.7\,\mat{M}_2$\\
+    $\bm{v}^\tr(a\,\mat{M}_1+(1-a)\,\mat{M}_2)\bm{v}\ge0$: the PSD matrices form
+    a convex set\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 7}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item How many minima can a strictly convex function have?
+    \begin{enumerate}
+    \item Exactly one
+    \item At most one
+    \item One for each dimension
+    \item Any number\pause
+    \end{enumerate}
+  \item Answer: 2.\ At most one\\
+    $\e{x}$ is strictly convex and has none.  A local minimum that is not
+    global would break convexity\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 8}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Why does ridge regression always have a unique solution?
+    \begin{enumerate}
+    \item $\mat{X}^\tr\mat{X}$ is always invertible
+    \item The loss is linear
+    \item Adding the strictly convex $\eta\,\len{\bm{w}}^2$ makes the loss strictly convex
+    \item Gradient descent always converges\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    Convex plus strictly convex is strictly convex.  Without it, zero
+    eigenvalues of $\mat{X}^\tr\mat{X}$ give a family of solutions\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 9}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item What can we say about the Lasso loss $\len{\mat{X}\,\bm{w}-\bm{y}}^2+\eta\,\len{\bm{w}}_1$?
+    \begin{enumerate}
+    \item It is strictly convex
+    \item It is not convex
+    \item It is convex, but need not be strictly convex
+    \item It is concave\pause
+    \end{enumerate}
+  \item Answer: 3.\\
+    $\len{\bm{w}}_1$ is convex but has linear pieces, so when $m<p$ the
+    Lasso can have a (convex) set of minima\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 10}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item $X$ is $0$ or $2$ with equal probability.  What are $\av{X^2}$ and $(\av{X})^2$?
+    \begin{enumerate}
+    \item $1$ and $2$
+    \item $2$ and $2$
+    \item $4$ and $1$
+    \item $2$ and $1$\pause
+    \end{enumerate}
+  \item Answer: 4.\ $2$ and $1$\\
+    Jensen's inequality with the convex $x^2$: $\av{X^2}\ge(\av{X})^2$.  The
+    difference, 1, is the variance\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+%%%%%%%%%%%%%%%%%%%%%%% Next Slide %%%%%%%%%%%%%%%%%%%%%%%
+\begin{slide}
+\section[-1]{Question 11}
+
+\begin{PauseHighLight}
+  \begin{itemize}
+  \item Which holds for every positive random variable $X$?
+    \begin{enumerate}
+    \item $\av{\log(X)}\le\log(\av{X})$
+    \item $\av{\log(X)}\ge\log(\av{X})$
+    \item $\av{\log(X)}=\log(\av{X})$
+    \item None of these in general\pause
+    \end{enumerate}
+  \item Answer: 1.\ $\av{\log(X)}\le\log(\av{X})$\\
+    $\log$ is concave (convex-down), so Jensen's inequality is reversed.
+    This proves Gibbs' inequality, $\mathrm{KL}\ge0$\pauseb
+  \end{itemize}
+\end{PauseHighLight}
+\end{slide}
+
+\end{document}
